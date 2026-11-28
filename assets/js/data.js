@@ -8,7 +8,7 @@ const PROFILE_DATA = {
     name: "Andrés Aguiar Mármol",
     title: "Licenciado en Informática | Analista de Sistemas TI",
     subtitle: "Jefatura de Soporte Técnico • Gerencia de TI & Infraestructura • Desarrollador / Analista Senior",
-    summary: "Licenciado en Informática (UCLA, 1° de su Promoción, Promedio: 3.66/4.00) con más de 40 años de sólida trayectoria combinando 13 años como Jefe de División de Soporte Técnico en CVG ALCASA (Ficha: 10.752), 10 años en dirección de operaciones de TI comercial y desarrollo contemporáneo de software empresarial y aplicaciones web offline-first (Ventas NovaPrint ERP, Bóveda Digital Zero-Knowledge, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie, SAINT ERP multimoneda en Python/SQL y Cloud APIs).",
+    summary: "Licenciado en Informática (UCLA, 1° de su Promoción, Promedio: 3.66/4.00) con más de 40 años de sólida trayectoria combinando 13 años como Jefe de División de Soporte Técnico en CVG ALCASA (Ficha: 10.752), 10 años en dirección de operaciones de TI comercial y desarrollo contemporáneo de software empresarial y aplicaciones web offline-first (Ventas NovaPrint ERP, Bóveda Digital Zero-Knowledge, Contabilidad Personal PWA, Aprendiendo a Leer, Curriculum Vitae Web SDD, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie, SAINT ERP multimoneda en Python/SQL y Cloud APIs).",
     location: "Santiago, Chile",
     status: "Disponible para Jefatura de Soporte, Gerencia TI & Consultoría",
     email: "andres.aguiar.marmol@gmail.com",
@@ -47,7 +47,7 @@ const PROFILE_DATA = {
         highlightPillars: [
           "40 años de trayectoria combinando desarrollo de software de negocio con gestión de infraestructura.",
           "Gobernanza tecnológica, gestión de contratos, proveedores, seguridad operacional y continuidad del negocio.",
-          "Supervisión financiera, presupuestos de TI y software empresarial en producción (ERP NovaPrint, Dojo Karate La Reina, Momentos Cookie)."
+          "Supervisión financiera, presupuestos de TI y software empresarial en producción (ERP NovaPrint, Contabilidad Personal, Dojo Karate La Reina, Momentos Cookie)."
         ]
       },
       developer: {
@@ -56,11 +56,11 @@ const PROFILE_DATA = {
         shortTitle: "Analista de Sistemas / Desarrollador Senior",
         badge: "Enfoque: Ingeniería de Software",
         headline: "Sólida formación formal en Ciencias de la Computación y desarrollo activo en PWAs, Python, Web Crypto y Cloud.",
-        summary: "Licenciado en Informática (UCLA, 1° de su Promoción). Capacidad demostrada para analizar y programar soluciones de software completas y vigentes: Bóveda Digital (Zero-Knowledge AES-256-GCM), ERP Ventas NovaPrint, Gimnasio Pro, Dojo de Karate La Reina, Momentos Cookie, módulos multimoneda en Python/SQL y Google Cloud APIs.",
+        summary: "Licenciado en Informática (UCLA, 1° de su Promoción). Capacidad demostrada para analizar y programar soluciones de software completas y vigentes: Bóveda Digital (Zero-Knowledge AES-256-GCM), Contabilidad Personal (PWA de finanzas y patrimonio neto), Aprendiendo a Leer (EdTech táctil interactiva), Curriculum Vitae Web (arquitectura SDD bilingüe), ERP Ventas NovaPrint, Gimnasio Pro, Dojo de Karate La Reina, Momentos Cookie, módulos multimoneda en Python/SQL y Google Cloud APIs.",
         highlightPillars: [
           "Licenciado en Informática UCLA (1° Lugar de la Promoción, Promedio: 3.66/4.00).",
           "Desarrollo contemporáneo con Web Crypto API (AES-256), IndexedDB, LocalStorage resiliente, Python 3.13 y Cloud APIs.",
-          "Sistemas completos en producción: Ventas NovaPrint, Bóveda Digital, Gimnasio Pro, Dojo Karate La Reina y SAINT ERP multimoneda."
+          "Sistemas completos en producción: Ventas NovaPrint, Bóveda Digital, Contabilidad Personal, Aprendiendo a Leer, CV Web, Gimnasio Pro, Dojo Karate La Reina y SAINT ERP multimoneda."
         ]
       }
     }
@@ -91,7 +91,7 @@ const PROFILE_DATA = {
         badge: "Ingeniería & Producción",
         icon: "award",
         title: "1° en Promoción UCLA & Sistemas en Producción Activa",
-        description: "Licenciado en Informática graduado con Honores (Promedio 3.66/4.00, 1° Lugar). Soluciones creadas y operando activamente hoy: ERP Ventas NovaPrint con IVA 19%, Bóveda Digital (AES-256-GCM), Gimnasio Pro, Dojo de Karate La Reina, Momentos Cookie, módulo multimoneda SAINT ERP en Python/SQL y Google Drive API v3."
+        description: "Licenciado en Informática graduado con Honores (Promedio 3.66/4.00, 1° Lugar). Soluciones creadas y operando activamente hoy: ERP Ventas NovaPrint con IVA 19%, Bóveda Digital (AES-256-GCM), Contabilidad Personal (PWA), Aprendiendo a Leer con racha 🔥, Portfolio Web SDD accesible, Gimnasio Pro, Dojo de Karate La Reina, Momentos Cookie, módulo multimoneda SAINT ERP en Python/SQL y Google Drive API v3."
       }
     ]
   },
@@ -114,10 +114,10 @@ const PROFILE_DATA = {
 
   // 3. Categorías de Filtro Interactivo de Proyectos
   filterCategories: [
-    { id: "all", label: "Todos los Casos (14)", icon: "grid" },
-    { id: "gestion", label: "Gestión & ERP (4)", icon: "layers" },
+    { id: "all", label: "Todos los Casos (17)", icon: "grid" },
+    { id: "gestion", label: "Gestión & ERP (5)", icon: "layers" },
     { id: "sports", label: "Software Deportivo (2)", icon: "activity" },
-    { id: "web", label: "Web, Cloud & Cripto (4)", icon: "globe" },
+    { id: "web", label: "Web, Cloud & Apps (5)", icon: "globe" },
     { id: "leadership", label: "Soporte & Operaciones TI (3)", icon: "users" },
     { id: "dev", label: "Python & Sistemas Core (2)", icon: "code" }
   ],
@@ -154,13 +154,13 @@ const PROFILE_DATA = {
       id: "governance-it",
       icon: "briefcase",
       title: "Gobernanza TI & Sistemas de Gestión ERP",
-      description: "Visión integral del ciclo de vida tecnológico: diseño y despliegue de ERPs y sistemas comerciales (Ventas NovaPrint, Dojo Karate La Reina, Momentos Cookie, SAINT ERP), control presupuestario, compras tecnológicas y continuidad operativa de negocio."
+      description: "Visión integral del ciclo de vida tecnológico: diseño y despliegue de ERPs y sistemas comerciales (Ventas NovaPrint, Contabilidad Personal, Dojo Karate La Reina, Momentos Cookie, SAINT ERP), control presupuestario, compras tecnológicas y continuidad operativa de negocio."
     },
     {
       id: "cloud-software-dev",
       icon: "code",
       title: "Desarrollo de Software, Web Crypto & Cloud APIs",
-      description: "Programación en Python 3.13 y JavaScript moderno; arquitectura de ciberseguridad Zero-Knowledge (Bóveda Digital con AES-256-GCM y PBKDF2); integración de servicios en la nube (Google Cloud Console, OAuth 2.0, Google Drive API v3 y motores OCR); desarrollo de PWAs offline."
+      description: "Programación en Python 3.13 y JavaScript moderno; arquitectura de ciberseguridad Zero-Knowledge (Bóveda Digital con AES-256-GCM y PBKDF2); soluciones interactivas EdTech (Aprendiendo a Leer) y Portfolio SDD accesible WCAG AA; integración de servicios en la nube (Google Cloud Console, OAuth 2.0, Google Drive API v3 y motores OCR); desarrollo de PWAs offline."
     },
     {
       id: "sports-software",
@@ -209,7 +209,64 @@ const PROFILE_DATA = {
         "Arquitectura compatible con autenticación JWT y control de planes de suscripción (Básico y PRO)."
       ]
     },
-    // 3. Dojo Karate La Reina
+    // 3. Contabilidad Personal (Nuevo)
+    {
+      id: "proj-contabilidad-personal",
+      filterCategory: "gestion",
+      title: "Contabilidad Personal: PWA de Finanzas Familiares, Presupuestos & Patrimonio Neto",
+      category: "PWA Finanzas & Gestión Patrimonial",
+      tag: "Offline-First & Supabase Sync",
+      visualBadge: "Multicuenta ➔ Patrimonio Neto ➔ Semáforo Presupuestos (≤75%, >75%, >100%) ➔ Metas Ahorro",
+      impact: "Control del flujo de caja, monitoreo de patrimonio neto y cumplimiento de metas de ahorro 100% offline o en la nube",
+      summary: "Aplicación web progresiva (PWA) para la administración integral de finanzas personales y familiares sin costo de suscripción. Permite conciliar múltiples cuentas (efectivo, bancos, tarjetas de crédito, billeteras digitales), calcular el patrimonio neto en tiempo real, asignar presupuestos mensuales por categoría con semáforo de alerta temprana y definir metas de ahorro acumulativas con respaldo JSON/CSV y sincronización a PostgreSQL en Supabase.",
+      problem: "Descontrol financiero en economías familiares por dispersión de cuentas bancarias y deudas de crédito, desatención a los gastos hormiga y dependencia de aplicaciones comerciales con cobros mensuales recurrentes y riesgo de privacidad sobre datos sensibles.",
+      action: "Diseñé una PWA instalable con arquitectura offline-first; programé el cálculo dinámico de Patrimonio Neto (Activos - Pasivos); implementé la asignación de presupuestos mensuales con alertas visuales tricolor (Verde ≤ 75%, Amarillo > 75%, Rojo > 100% de sobregiro); construí el módulo de metas de ahorro con barras de progreso; y desarrollé un adaptador híbrido de persistencia con LocalStorage y sincronización opcional a Supabase PostgreSQL vía REST API.",
+      techStack: ["Progressive Web App (PWA)", "Service Worker & Manifest", "JavaScript Vanilla Modular", "Supabase (PostgreSQL)", "LocalStorage Resiliente", "Chart.js / Métricas Financieras", "Exportación JSON/CSV"],
+      results: [
+        "Cálculo automatizado de patrimonio neto consolidado y tasa de ahorro mensual.",
+        "Semáforo de advertencia presupuestaria que previene el sobregiro en gastos cotidianos.",
+        "Operatividad 100% offline con opción de respaldo seguro en la nube sin costo recurrente."
+      ]
+    },
+    // 4. Aprendiendo a Leer (Nuevo)
+    {
+      id: "proj-aprendiendo-a-leer",
+      filterCategory: "web",
+      title: "Aprendiendo a Leer: Web Interactiva de Alfabetización Infantil & Racha de Hábitos",
+      category: "EdTech & Software Interactivo",
+      tag: "Gamificación & Ergonomía Infantil",
+      visualBadge: "Diccionario 27 Letras ➔ Interacción Táctil (≥44px) ➔ Práctica sin Error ➔ Racha Fuego (🔥)",
+      impact: "Estimulación del hábito lector temprano con gamificación positiva, cero dependencias y ejecución directa",
+      summary: "Aplicación web de alfabetización infantil orientada a registrar sesiones de estudio, estimular la práctica lectora fonética y motivar a los niños mediante el mantenimiento de rachas de días seguidos con fuego (🔥), con ejecución nativa en navegadores de escritorio y dispositivos táctiles.",
+      problem: "Los métodos tradicionales de alfabetización en papel resultan poco estimulantes para niños pequeños y la mayoría de aplicaciones educativas comerciales requieren suscripciones, conexión permanente o interfaces complejas saturadas de publicidad invasiva.",
+      action: "Creé una aplicación frontend liviana y minimalista (HTML5, CSS3 y JavaScript puro sin librerías); programé un diccionario fonético autónomo con las 27 letras del alfabeto (A-Z y Ñ) que autocompleta al menos 5 sílabas y 5 palabras por lección; diseñé una interfaz táctil con botones adaptados a la motricidad infantil (≥44px); implementé el control de lección terminada sin error (Regla 5.1); e ideé el algoritmo de racha diaria evaluando fechas locales estrictas para evitar desfases horarios.",
+      techStack: ["HTML5 Semántico", "CSS3 Flexbox / Grid", "JavaScript Vanilla", "LocalStorage", "Ergonomía Táctil Móvil", "Gamificación Educativa", "Cero Dependencias (file://)"],
+      results: [
+        "Fomento consistente del hábito lector infantil mediante racha interactiva diaria comprobada.",
+        "Práctica autónoma y lúdica de fonemas, sílabas y palabras con retroalimentación inmediata.",
+        "Carga instantánea sin conexión a internet ni requerimientos de instalación o registro previo."
+      ]
+    },
+    // 5. Curriculum Vitae Andrés Aguiar (Nuevo)
+    {
+      id: "proj-cv-web-andres",
+      filterCategory: "web",
+      title: "Curriculum Vitae & Portfolio Web — Andrés Aguiar Mármol",
+      category: "Ingeniería Web & Plataforma Profesional",
+      tag: "Arquitectura SDD & WCAG AA",
+      visualBadge: "Metodología SDD ➔ i18n Dual ES/EN ➔ Selector de Rol Adaptativo ➔ Exportador ATS JSON",
+      impact: "Plataforma digital interactiva de alto rendimiento con arquitectura limpia, accesibilidad universal y búsqueda instantánea",
+      summary: "Portfolio web profesional e interactivo desarrollado bajo metodología Spec-Driven Development (SDD), con soporte bilingüe estricto (ES/EN), búsqueda textual normalizada en tiempo real, selector adaptativo de enfoque profesional (Jefatura de Soporte, Gerencia TI, Desarrollador Senior) y exportador de esquema JSON para sistemas ATS.",
+      problem: "Los currículums estáticos en PDF no permiten explorar de forma ágil cuatro décadas de trayectoria profesional multidisciplinaria, carecen de búsqueda interactiva por palabras clave y no adaptan el contenido al rol específico buscado por cada reclutador.",
+      action: "Arquitecté una Single Page Application estricta en JavaScript Vanilla y Tailwind CSS; apliqué metodología SDD con especificaciones formales, planes técnicos y suite de tests unitarios nativos (node --test); implementé un motor de búsqueda con normalización diacrítica y resaltado regex; diseñé el selector de roles adaptativo con cambio dinámico de propuesta de valor; y desarrollé el módulo de internacionalización dual con sincronización automática de atributos HTML.",
+      techStack: ["JavaScript ES6+ Vanilla", "Tailwind CSS", "Metodología SDD", "Node.js Test Runner", "i18n Dual Engine", "Accesibilidad WCAG AA", "Lucide Icons"],
+      results: [
+        "Tiempo de carga inferior a 1 segundo y rendimiento óptico evaluable en cualquier dispositivo.",
+        "14/14 pruebas unitarias pasando al 100% sin dependencias externas de empaquetado.",
+        "Exploración contextual rápida de +40 años de carrera y exportación limpia a PDF y JSON ATS."
+      ]
+    },
+    // 6. Dojo Karate La Reina
     {
       id: "proj-karate-dojo",
       filterCategory: "gestion",
@@ -228,7 +285,7 @@ const PROFILE_DATA = {
         "Persistencia y arrastre multianual de deudas impagas con desglose histórico por mes y atleta."
       ]
     },
-    // 4. Gimnasio Pro
+    // 7. Gimnasio Pro
     {
       id: "proj-gimnasio-pro",
       filterCategory: "sports",
@@ -247,7 +304,7 @@ const PROFILE_DATA = {
         "Protección de propiedad intelectual con período trial de 72 horas y activación criptográfica."
       ]
     },
-    // 5. Momentos Cookie
+    // 8. Momentos Cookie
     {
       id: "proj-momentos-cookie",
       filterCategory: "gestion",
@@ -266,7 +323,7 @@ const PROFILE_DATA = {
         "Operatividad fluida en tabletas y smartphones desde la cocina sin requerir servidores externos."
       ]
     },
-    // 6. Jefatura de Soporte CVG ALCASA
+    // 9. Jefatura de Soporte CVG ALCASA
     {
       id: "proj-soporte-cvg",
       filterCategory: "leadership",
@@ -286,7 +343,7 @@ const PROFILE_DATA = {
         "Alianzas tecnológicas y sinergias operativas con empresas hermanas del conglomerado industrial CVG."
       ]
     },
-    // 7. Halterofilia Pro
+    // 10. Halterofilia Pro
     {
       id: "proj-halterofilia-pro",
       filterCategory: "sports",
@@ -305,7 +362,7 @@ const PROFILE_DATA = {
         "Interfaz optimizada para su uso cómodo y veloz en el gimnasio desde teléfonos móviles."
       ]
     },
-    // 8. SAINT ERP Python / SQL
+    // 11. SAINT ERP Python / SQL
     {
       id: "proj-saint-python",
       filterCategory: "gestion",
@@ -324,7 +381,7 @@ const PROFILE_DATA = {
         "Cero inconsistencias en el cuadre de caja multimoneda y conciliaciones bancarias."
       ]
     },
-    // 9. Soluciones Cloud & Drive API
+    // 12. Soluciones Cloud & Drive API
     {
       id: "proj-cloud-drive",
       filterCategory: "web",
@@ -343,7 +400,7 @@ const PROFILE_DATA = {
         "Arquitectura modular reutilizable para proyectos de integración cloud y procesamiento de datos."
       ]
     },
-    // 10. Mini Market Don Andrés
+    // 13. Mini Market Don Andrés
     {
       id: "proj-minimarket-operaciones",
       filterCategory: "leadership",
@@ -363,7 +420,7 @@ const PROFILE_DATA = {
         "Crecimiento comercial sostenido e implementación de estándares de servicio que fidelizaron a la clientela local."
       ]
     },
-    // 11. Centro de Apoyo al Usuario
+    // 14. Centro de Apoyo al Usuario
     {
       id: "proj-apoyo-usuario",
       filterCategory: "leadership",
@@ -382,7 +439,7 @@ const PROFILE_DATA = {
         "Aumento sustancial en la satisfacción de usuarios finales y gerencias usuarias."
       ]
     },
-    // 12. Criptomonedas & Hardware
+    // 15. Criptomonedas & Hardware
     {
       id: "proj-crypto-mining",
       filterCategory: "web",
@@ -401,7 +458,7 @@ const PROFILE_DATA = {
         "Uso avanzado de plataformas cripto para arbitraje, conversión y gestión de liquidez comercial."
       ]
     },
-    // 13. Simulación Contrato Colectivo
+    // 16. Simulación Contrato Colectivo
     {
       id: "proj-simulacion-contrato",
       filterCategory: "dev",
@@ -420,7 +477,7 @@ const PROFILE_DATA = {
         "Desarrollo e implementación del 'Sistema de Emisión de Tarjetas de Identidad de ALCASA'."
       ]
     },
-    // 14. Sistemas Core Administrativos
+    // 17. Sistemas Core Administrativos
     {
       id: "proj-sistemas-core",
       filterCategory: "dev",
@@ -458,7 +515,8 @@ const PROFILE_DATA = {
       "Persistencia Estructurada en IndexedDB y LocalStorage con Mecanismos de Migración Segura",
       "Generación de Enlaces Efímeros Seguros con Caducidad Temporal"
     ],
-    "Sistemas de Gestión Comercial, ERP & Tesorería": [
+    "Sistemas de Gestión Comercial, ERP, Finanzas & Tesorería": [
+      "Finanzas Personales & Gestión Patrimonial: Cuentas multiactivo, cálculo de patrimonio neto, semáforo presupuestario mensual y metas de ahorro (Contabilidad Personal PWA)",
       "Arquitectura ERP Textil: Ventas, Compras, Inventario Prenda-Color-Talla y Fabricación (NovaPrint)",
       "Cotizador Técnico Inteligente con Reglas de Compatibilidad (DTF, Serigrafía, Sublimación, Vinilo)",
       "Cálculo y Facturación bajo Legislación Tributaria Chilena de IVA 19% (D.L. 825) y Delivery",
@@ -473,6 +531,13 @@ const PROFILE_DATA = {
       "Conversión Matemática Dinámica de Unidades de Fuerza (KG <-> LBS, Factor 2.20462)",
       "Desglose Simétrico de Cargas por Lado para Máquinas Smith y Discos"
     ],
+    "EdTech, Gamificación & Ergonomía de Software": [
+      "Software Educativo de Alfabetización Infantil con Diccionario Fonético Autónomo de 27 Letras (Aprendiendo a Leer)",
+      "Algoritmos de Control de Racha Diaria (🔥) evaluando Fechas Locales Estrictas",
+      "Ergonomía de Interfaces Táctiles Adaptadas a la Motricidad Infantil (Botones ≥44px)",
+      "Flujos de Práctica Guiada con Validación de Cero Error (Regla 5.1) y Refuerzo Positivo",
+      "Metodología Spec-Driven Development (SDD): Especificaciones Formales, Planes Técnicos y Testing Nativo"
+    ],
     "Infraestructura, Redes & Hardware": [
       "Diagnóstico, Mantenimiento Preventivo y Correctivo de Hardware Corporativo e Industrial",
       "Administración y Soporte de Redes LAN / WLAN y Comunicaciones",
@@ -486,11 +551,11 @@ const PROFILE_DATA = {
       "Integración Cloud: Google Cloud Console, OAuth 2.0 & Google Drive API v3",
       "Motores de Extracción de Datos, OCR y Procesamiento Automatizado de Documentos",
       "Automatización de Tareas del Sistema con PowerShell y Bash",
-      "Bases de Datos Relacionales: SQL Server (Consultas Complejas, Stored Procedures)",
+      "Bases de Datos: SQL Server, Stored Procedures y Adaptadores a Supabase (PostgreSQL)",
       "Control de Versiones Profesional con Git y Repositorios en GitHub",
       "JavaScript Moderno (ES6+, Manipulación Avanzada del DOM, Vanilla JS sin Bundlers)",
       "HTML5 Semántico, Accesibilidad Web (WCAG AA), CSS3 Moderno y Tailwind CSS",
-      "Arquitecturas PWA (Service Workers, Manifest y Funcionamiento 100% Offline)"
+      "Arquitecturas PWA (Service Workers, Manifest, IndexedDB y Funcionamiento 100% Offline)"
     ],
     "Sistemas de Información Core & Modelado": [
       "Sistemas Administrativos de Misión Crítica (Nóminas, Facturación, Presupuestos)",
@@ -506,10 +571,13 @@ const PROFILE_DATA = {
       role: "Desarrollador de Software Independiente & Arquitectura Cloud",
       company: "Proyectos Digitales & Desarrollo Independiente",
       location: "Santiago, Chile",
-      description: "Arquitectura y desarrollo de soluciones web completas, sistemas ERP comerciales, herramientas de ciberseguridad Zero-Knowledge y software deportivo con persistencia offline.",
+      description: "Arquitectura y desarrollo de soluciones web completas, sistemas ERP comerciales, herramientas de ciberseguridad Zero-Knowledge, PWAs de finanzas familiares, software EdTech infantil y plataformas deportivas con persistencia offline.",
       highlights: [
         "Ventas NovaPrint: Suite ERP textil completa con cotizador técnico inteligente, cálculo de IVA chileno (19%), enlace Prenda-Color-Talla y tickets térmicos de producción.",
         "Bóveda Digital: Wallet segura de documentos con Web Crypto API (cifrado simétrico AES-256-GCM y PBKDF2), arquitectura Zero-Knowledge y persistencia en IndexedDB.",
+        "Contabilidad Personal: PWA de finanzas familiares con cálculo de patrimonio neto en tiempo real, presupuestos mensuales con semáforo tricolor (≤75%, >75%, >100%), metas de ahorro y sincronización a PostgreSQL en Supabase.",
+        "Aprendiendo a Leer: Web interactiva de alfabetización infantil con diccionario fonético autónomo de 27 letras, interfaz táctil ergonómica (≥44px), control de práctica sin error y racha diaria 🔥.",
+        "Curriculum Vitae & Portfolio Web: Plataforma web interactiva desarrollada con metodología SDD, 14/14 pruebas unitarias nativas, motor de búsqueda con normalización diacrítica, soporte bilingüe dual ES/EN y exportador JSON ATS.",
         "Administración Dojo Karate La Reina: SPA de tesorería y cobranza programada (Día 3 a la 01:00 AM), conciliación multicuenta (Banco Estado, Banco Santander Fondo de Reserva), becas y arrastre de deudas.",
         "Gimnasio Pro: Plataforma de fuerza y biomecánica con 12 movimientos canónicos, cálculo de tonelaje, conversión KG/LBS y licenciamiento offline mediante firma SHA-256 sobre hardware.",
         "Momentos Cookie: PWA offline de control de pedidos para taller de repostería con semáforo de producción en 4 niveles de prioridad y mensajería WhatsApp.",
@@ -580,6 +648,14 @@ const PROFILE_DATA = {
       }
     ],
     certifications: [
+      {
+        name: "Inmersión Inteligencia Artificial en la Práctica",
+        issuer: "Daxus Latam (Zaira Hurtado, Instructora y Fundadora)",
+        badge: "Certificado de Participación (8h)",
+        year: "2026 (28/11/2026)",
+        file: "assets/docs/certificado-inmersion-ia-practica-daxus.pdf",
+        credentialId: "Daxus Latam - Inmersión IA"
+      },
       {
         name: "Iniciación al Desarrollo con IA: El Nuevo Programador",
         issuer: "mouredev & BIG school (Brais Moure / Romuald Fons)",

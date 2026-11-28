@@ -25,9 +25,9 @@ Toda la información del profesional se encuentra centralizada en `assets/js/dat
 | `brandTechnologies` | Array de objetos | Tecnologías destacadas con paleta cromática de marca, íconos y categorías (Soporte & ITIL, Web Crypto AES-256, ERP Textil, Redes, Python 3.13, Cloud APIs, SQL Server, JS, etc.). |
 | `corePillars` | Array de objetos | Los 4 pilares de especialización con ícono, título y descripción (Jefatura de Soporte, Gobernanza TI & ERP, Desarrollo Web Crypto & Cloud, Software Deportivo). |
 | `technicalSkills` | Objeto de arrays | Habilidades agrupadas en categorías de alta fidelidad técnica (Liderazgo & Soporte ITIL/SLAs, Ciberseguridad & Web Crypto, ERPs & Gestión Comercial, Software Deportivo & Biomecánica, Infraestructura & Redes, Programación Cloud & Core). |
-| `projects` | Array de objetos | 14 casos de estudio en formato STAR con categorías de filtro (`gestion`, `sports`, `web`, `leadership`, `dev`), badges visuales, impacto medible, resumen y modal detallado. |
+| `projects` | Array de objetos | 17 casos de estudio en formato STAR con categorías de filtro (`gestion`, `sports`, `web`, `leadership`, `dev`), badges visuales, impacto medible, resumen y modal detallado. |
 | `experience` | Array de objetos | Trayectoria laboral cronológica completa: Proyectos Independientes Cloud y ERPs (2025–Presente), Jefatura de Soporte CVG ALCASA (2012–2025 | Ficha 10.752), Mini Market Don Andrés (2014–2024), Criptoactivos (2018–2023) y Analista/Programador II CVG ALCASA (1985–2012). |
-| `educationAndCerts` | Objeto | Título académico de Licenciado en Informática (UCLA, 1° en Promoción, Promedio: 3.66/4.00) y certificaciones oficiales (IA, Python PUC Nota 6,6, etc.). |
+| `educationAndCerts` | Objeto | Título académico de Licenciado en Informática (UCLA, 1° en Promoción, Promedio: 3.66/4.00) y certificaciones oficiales (Inmersión IA en la Práctica Daxus Latam, Iniciación IA MoureDev/BIG school, Semana IA Hashtag, Python PUC Nota 6,6, etc.). |
 
 ---
 
@@ -52,6 +52,29 @@ Decisiones ya tomadas que deben respetarse salvo indicación explícita del usua
 ## 3. Historial de cambios
 
 Añadir una entrada nueva arriba del todo por cada tarea terminada.
+
+### 2026-11-28 — Incorporación de Certificación: Inmersión Inteligencia Artificial en la Práctica (Daxus Latam)
+- Incorporada la nueva certificación oficial de 8 horas emitida el 28 de noviembre de 2026 por **Daxus Latam** (Instructora y Fundadora: Zaira Hurtado) en [assets/js/data.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/data.js):
+  - Nombre: "Inmersión Inteligencia Artificial en la Práctica"
+  - Emisor: Daxus Latam (Zaira Hurtado, Instructora y Fundadora)
+  - Badge: "Certificado de Participación (8h)"
+  - Fecha: 2026 (28/11/2026)
+  - Archivo anexo: `assets/docs/certificado-inmersion-ia-practica-daxus.pdf` (copiado desde Descargas)
+  - Credencial: `Daxus Latam - Inmersión IA`
+- Validada la descarga e inspección directa en PDF desde la sección "Formación & Certificaciones" de la interfaz web.
+- Suite de pruebas ejecutada con 14/14 tests pasando en verde (`node --test`).
+
+### 2026-11-12 — Implementación Spec 003: Incorporación de Desarrollos (Contabilidad Personal, Aprendiendo a Leer y CV Web)
+- Ejecutada con metodología Spec-Driven Development (SDD) con especificación formal, plan técnico y desglose de tareas en `specs/003-incorporar-desarrollos/`:
+  1. **Contabilidad Personal (`proj-contabilidad-personal`):** PWA de finanzas familiares con conciliación multicuenta (bancos, tarjetas, efectivo, billeteras), cálculo de patrimonio neto en tiempo real, presupuestos mensuales por categoría con semáforo tricolor (≤75%, >75%, >100%), metas de ahorro acumulativas y persistencia híbrida (LocalStorage resiliente + PostgreSQL en Supabase).
+  2. **Aprendiendo a Leer (`proj-aprendiendo-a-leer`):** Web interactiva de alfabetización infantil orientada a la gamificación del hábito lector con diccionario fonético autónomo de 27 letras (A-Z y Ñ), control de rachas de días seguidos con fuego (🔥) evaluando fechas locales estrictas, interfaz táctil ergonómica para niños (≥44px) y lecciones con validación de cero error.
+  3. **Curriculum Vitae & Portfolio Web (`proj-cv-web-andres`):** Plataforma web profesional desarrollada bajo arquitectura modular SDD, 14/14 pruebas unitarias nativas (`node --test`), motor de búsqueda textual con normalización diacrítica, soporte bilingüe dual (ES/EN) con paridad estricta, selector de rol adaptativo (Soporte, Gerencia, Developer) y exportador JSON ATS.
+- Actualizado [assets/js/data.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/data.js) con los 3 proyectos completos en formato STAR, actualizando los conteos en `filterCategories` a 17 proyectos totales (5 Gestión & ERP, 5 Web, Cloud & Apps, 2 Software Deportivo, 3 Soporte & Operaciones, 2 Python & Sistemas Core), `personal.summary`, `targetProfiles.developer`, `targetProfiles.gerencia`, `executivePitch` y competencias técnicas (`technicalSkills` en EdTech, Finanzas Personales y Arquitectura SDD).
+- Actualizado [assets/js/i18n.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/i18n.js) con paridad estricta de claves entre español e inglés (`es` / `en`) y actualización de `hero_summary` y categorías.
+- Incorporados en [index.html](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/index.html) nuevos chips de búsqueda rápida para "Contabilidad Personal", "Aprendiendo a Leer" y "Metodología SDD".
+- Actualizada la base de conocimiento de la skill máster [.agents/skills/sdd/SKILL.md](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/.agents/skills/sdd/SKILL.md) con los nuevos hitos y proyectos.
+- Validación sintáctica con `node -c` y suite de pruebas pasando al 100% (14/14 tests en verde) con `node --test`.
+
 
 ### 2026-11-03 — Incorporación de 5 Desarrollos de Software Clave
 - Incorporados 5 desarrollos en [assets/js/data.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/data.js) con metodología STAR, métricas de impacto comprobables y badges de arquitectura visual:

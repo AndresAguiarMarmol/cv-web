@@ -30,6 +30,9 @@ Esta skill centraliza, filtra y adapta la trayectoria profesional de Andrés Agu
 2. **Mini Market Don Andrés (2014 – 2024)**
    * *Administración y Gestión de TI:* Modernización de procesos comerciales, implementación de control de inventarios, optimización de flujos de venta y soporte técnico a sistemas de punto de venta (POS).
 3. **Proyectos Independientes y Desarrollo de Software Reciente (2025 – Presente)**
+   * **Contabilidad Personal:** PWA de finanzas familiares con conciliación multicuenta, cálculo de patrimonio neto en tiempo real, presupuestos mensuales con semáforo tricolor (≤75%, >75%, >100%), metas de ahorro y sincronización híbrida a Supabase PostgreSQL.
+   * **Aprendiendo a Leer:** Web interactiva de alfabetización infantil con diccionario fonético autónomo de 27 letras, interfaz táctil ergonómica (≥44px), control de práctica sin error y racha diaria 🔥.
+   * **Curriculum Vitae & Portfolio Web:** Plataforma web interactiva desarrollada con metodología SDD, 14/14 pruebas unitarias nativas, motor de búsqueda con normalización diacrítica, soporte bilingüe dual ES/EN y exportador JSON ATS.
    * **Bóveda Digital:** Wallet securizada de documentos con arquitectura Zero-Knowledge, cifrado local AES-256-GCM, derivación PBKDF2 (100k iteraciones HMAC-SHA256) y persistencia offline en IndexedDB.
    * **Gimnasio Pro:** Sistema modular para entrenamiento de fuerza y sobrecarga progresiva con bitácora de 12 movimientos canónicos, cálculo de tonelaje, desglose simétrico de cargas, conversión dinámica KG/LBS y licenciamiento offline mediante firma SHA-256 sobre Device ID.
    * **Administración del Dojo de Karate (Municipalidad de La Reina - Santiago):** SPA offline-first de tesorería deportiva con cobranza programada (Día 3 a la 01:00 AM), semáforo de mensualidades, segregación bancaria automática para Fondo de Reserva (10%), control de becas municipales y arrastre multianual de deudas.

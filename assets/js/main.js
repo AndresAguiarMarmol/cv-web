@@ -465,21 +465,38 @@ function renderExperience(experienceData) {
           <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">${exp.description}</p>
           <ul class="space-y-2.5">
             ${exp.highlights.map(h => {
-              const colonIdx = h.indexOf(':');
-              if (colonIdx > 0 && colonIdx < 50) {
-                const title = h.substring(0, colonIdx);
-                const rest = h.substring(colonIdx + 1);
-                return `
-                  <li class="flex items-start gap-2 text-xs md:text-sm text-slate-600 dark:text-slate-300">
-                    <span class="text-blue-500 font-bold shrink-0 mt-0.5">•</span>
-                    <span><strong class="font-bold text-slate-800 dark:text-slate-100">${title}:</strong>${rest}</span>
-                  </li>
-                `;
-              }
+              const isObj = h && typeof h === 'object';
+              const text = isObj ? (h.text || '') : String(h || '');
+              const url = isObj && typeof h.url === 'string' && /^https:\/\//i.test(h.url) ? h.url : '';
+              const urlLabel = isObj && h.urlLabel
+                ? h.urlLabel
+                : (currentLanguage === 'en' ? 'View live site' : 'Ver sitio en vivo');
+              const colonIdx = text.indexOf(':');
+              const formattedText = (colonIdx > 0 && colonIdx < 50)
+                ? `<strong class="font-bold text-slate-800 dark:text-slate-100">${text.substring(0, colonIdx)}:</strong>${text.substring(colonIdx + 1)}`
+                : text;
+              const linkHtml = url ? `
+                <div class="mt-1.5">
+                  <a
+                    href="${url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/60 transition-colors print:p-0 print:border-0 print:bg-transparent"
+                  >
+                    <i data-lucide="globe" class="w-3.5 h-3.5 print:hidden"></i>
+                    <span class="print:hidden">${urlLabel}</span>
+                    <i data-lucide="external-link" class="w-3 h-3 opacity-75 print:hidden"></i>
+                    <span class="hidden print:inline">${url}</span>
+                  </a>
+                </div>
+              ` : '';
               return `
                 <li class="flex items-start gap-2 text-xs md:text-sm text-slate-600 dark:text-slate-300">
                   <span class="text-blue-500 font-bold shrink-0 mt-0.5">•</span>
-                  <span>${h}</span>
+                  <div class="min-w-0">
+                    <span>${formattedText}</span>
+                    ${linkHtml}
+                  </div>
                 </li>
               `;
             }).join('')}
@@ -697,7 +714,19 @@ function renderProjects(filter = 'all', searchQuery = '') {
         </div>
       </div>
 
-      <div class="pt-2">
+      <div class="pt-2 flex flex-col gap-2">
+        ${proj.liveUrl && /^https:\/\//i.test(proj.liveUrl) ? `
+          <a
+            href="${proj.liveUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition-all duration-200 shadow-xs"
+          >
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span>${currentLanguage === 'en' ? 'Visit Live Site' : 'Ver sitio en vivo'}</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
+          </a>
+        ` : ''}
         <button 
           type="button" 
           onclick="openProjectModal('${proj.id}')"
@@ -1148,7 +1177,13 @@ window.openJsonModal = function() {
       empresa: exp.company,
       cargo: exp.role,
       periodo: exp.period,
-      logros: exp.highlights.slice(0, 3)
+      logros: exp.highlights.slice(0, 3).map(h => {
+        if (typeof h === 'string') return h;
+        if (h && typeof h === 'object') {
+          return h.url ? `${h.text} (${h.url})` : (h.text || '');
+        }
+        return '';
+      })
     })),
     educacion: {
       institucion: (PROFILE_DATA.educationAndCerts && PROFILE_DATA.educationAndCerts.education[0])
@@ -1211,6 +1246,19 @@ window.openProjectModal = function(projectId) {
         <span>${r}</span>
       </li>
     `).join('');
+  }
+
+  const liveUrlBtn = document.getElementById('modal-live-url');
+  if (liveUrlBtn) {
+    if (project.liveUrl && /^https:\/\//i.test(project.liveUrl)) {
+      liveUrlBtn.href = project.liveUrl;
+      liveUrlBtn.classList.remove('hidden');
+      liveUrlBtn.classList.add('inline-flex');
+    } else {
+      liveUrlBtn.removeAttribute('href');
+      liveUrlBtn.classList.add('hidden');
+      liveUrlBtn.classList.remove('inline-flex');
+    }
   }
 
   dialog.showModal();

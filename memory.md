@@ -25,8 +25,8 @@ Toda la información del profesional se encuentra centralizada en `assets/js/dat
 | `brandTechnologies` | Array de objetos | Tecnologías destacadas con paleta cromática de marca, íconos y categorías (Soporte & ITIL, Web Crypto AES-256, ERP Textil, Redes, Python 3.13, Cloud APIs, SQL Server, JS, etc.). |
 | `corePillars` | Array de objetos | Los 4 pilares de especialización con ícono, título y descripción (Jefatura de Soporte, Gobernanza TI & ERP, Desarrollo Web Crypto & Cloud, Software Deportivo). |
 | `technicalSkills` | Objeto de arrays | Habilidades agrupadas en categorías de alta fidelidad técnica (Liderazgo & Soporte ITIL/SLAs, Ciberseguridad & Web Crypto, ERPs & Gestión Comercial, Software Deportivo & Biomecánica, Infraestructura & Redes, Programación Cloud & Core). |
-| `projects` | Array de objetos | 17 casos de estudio en formato STAR con categorías de filtro (`gestion`, `sports`, `web`, `leadership`, `dev`), badges visuales, impacto medible, resumen y modal detallado. |
-| `experience` | Array de objetos | Trayectoria laboral cronológica completa: Proyectos Independientes Cloud y ERPs (2025–Presente), Jefatura de Soporte CVG ALCASA (2012–2025 | Ficha 10.752), Mini Market Don Andrés (2014–2024), Criptoactivos (2018–2023) y Analista/Programador II CVG ALCASA (1985–2012). |
+| `projects` | Array de objetos | 18 casos de estudio en formato STAR con categorías de filtro (`gestion`, `sports`, `web`, `leadership`, `dev`), badges visuales, impacto medible, soporte opcional de `liveUrl`, resumen y modal detallado. |
+| `experience` | Array de objetos | Trayectoria laboral cronológica completa (`highlights` soporta `string` y objetos estructurados `{ text, url, urlLabel }` compatibles con búsqueda y JSON ATS): Proyectos Independientes Cloud y ERPs (2025–Presente), Jefatura de Soporte CVG ALCASA (2012–2025 | Ficha 10.752), Mini Market Don Andrés (2014–2024), Criptoactivos (2018–2023) y Analista/Programador II CVG ALCASA (1985–2012). |
 | `educationAndCerts` | Objeto | Título académico de Licenciado en Informática (UCLA, 1° en Promoción, Promedio: 3.66/4.00) y certificaciones oficiales (Inmersión IA en la Práctica Daxus Latam, Iniciación IA MoureDev/BIG school, Semana IA Hashtag, Python PUC Nota 6,6, etc.). |
 
 ---
@@ -53,6 +53,16 @@ Decisiones ya tomadas que deben respetarse salvo indicación explícita del usua
 ## 3. Historial de cambios
 
 Añadir una entrada nueva arriba del todo por cada tarea terminada.
+
+### 2026-12-01 — Implementación Spec 005: Incorporación de Landing Page NovaPrint con Enlace en Vivo
+- Ejecutada bajo metodología **SDD** en `specs/005-landing-page-novaprint/` (`spec.md`, `plan.md`, `tasks.md`).
+- Incorporado **Landing Page NovaPrint** con enlace directo `https://andresaguiarmarmol.github.io/landing-page-novaprint/`:
+  - En `PROFILE_DATA.experience[0].highlights` (*Desarrollador de Software Independiente & Arquitectura Cloud*) como logro estructurado `{ text, url, urlLabel }`.
+  - En `PROFILE_DATA.projects` como caso STAR #18 (`proj-landing-novaprint`, categoría `web`, actualizando filtros a 18 totales y 6 en `Web, Cloud & Apps`) con propiedad `liveUrl`.
+- Actualizado [assets/js/search.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/search.js) (`filtrarExperiencia`) para soportar logros en formato `string` y `{ text, url, urlLabel }`, resaltando solo `text` y preservando intacta la `url`, validado con nuevo test en [tests/search.test.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/tests/search.test.js).
+- Actualizados [assets/js/main.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/main.js) e [index.html](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/index.html) para renderizar botones clicables *"Ver sitio en vivo"* (`target="_blank" rel="noopener noreferrer"`, URL visible en `@media print`) en Trayectoria, tarjetas de proyectos y modal STAR, además de normalizar logros con URL a texto plano en el exportador JSON ATS.
+- Actualizada [.agents/skills/sdd/SKILL.md](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/.agents/skills/sdd/SKILL.md).
+- Validación sintáctica (`node -c`) limpia y **22/22 tests en verde** (`node --test`).
 
 ### 2026-12-01 — Implementación Spec 004: Navegación Exclusiva por Pestañas (Inicio Aislado)
 - Planificada y ejecutada bajo metodología **SDD** en `specs/004-navegacion-por-pestanas/` (`spec.md`, `plan.md`, `tasks.md`).

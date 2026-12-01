@@ -138,6 +138,31 @@ test('filtrarExperiencia: filtra experiencias laborales evaluando rol, empresa, 
   assert.equal(res3.length, 0);
 });
 
+test('filtrarExperiencia: soporta logros estructurados con URL preservando intacto el enlace', () => {
+  const urlEsperada = 'https://andresaguiarmarmol.github.io/landing-page-novaprint/';
+  const experiences = [
+    {
+      company: 'Proyectos Digitales',
+      role: 'Desarrollador de Software Independiente & Arquitectura Cloud',
+      description: 'Desarrollo de aplicaciones web',
+      highlights: [
+        'Ventas NovaPrint: ERP textil',
+        {
+          text: 'Landing Page NovaPrint: Sitio web comercial con catálogo y galería Lightbox.',
+          url: urlEsperada,
+          urlLabel: 'Ver sitio en vivo'
+        }
+      ]
+    }
+  ];
+
+  const res = filtrarExperiencia(experiences, 'novaprint');
+  assert.equal(res.length, 1);
+  assert.equal(res[0].highlights[1].url, urlEsperada);
+  assert.equal(res[0].highlights[1].urlLabel, 'Ver sitio en vivo');
+  assert.match(res[0].highlights[1].text, /Landing Page <mark class="search-highlight">NovaPrint<\/mark>/);
+});
+
 test('calcularTotalCoincidencias: suma exactamente habilidades, proyectos y experiencias', () => {
   const habilidades = { 'Lenguajes': ['Python'], 'Datos': ['SQL', 'PostgreSQL'] }; // 3
   const proyectos = [{ id: 'p1' }, { id: 'p2' }]; // 2

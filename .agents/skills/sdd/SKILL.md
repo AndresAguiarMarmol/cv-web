@@ -38,6 +38,7 @@ Esta skill centraliza, filtra y adapta la trayectoria profesional de Andrés Agu
    * **Administración del Dojo de Karate (Municipalidad de La Reina - Santiago):** SPA offline-first de tesorería deportiva con cobranza programada (Día 3 a la 01:00 AM), semáforo de mensualidades, segregación bancaria automática para Fondo de Reserva (10%), control de becas municipales y arrastre multianual de deudas.
    * **Momentos Cookie:** PWA offline-first para gestión y control de pedidos de taller de repostería artesanal, con semáforo cronológico de producción en 4 niveles, cálculo de abonos/saldos y notificaciones de cortesía por WhatsApp.
    * **Ventas NovaPrint:** Suite ERP textil y cotizador técnico con reglas de compatibilidad (DTF, Serigrafía, Sublimación, Vinilo), escala de descuento por volumen, cálculo de IVA chileno (19% D.L. 825) y delivery, módulo de compras con enlace Prenda-Color-Talla y emisión de tickets térmicos.
+   * **Landing Page NovaPrint:** Sitio web comercial Mobile-First para NovaPrint SpA con catálogo de prendas, galería Lightbox filtrable, cotizador rápido conectado a WhatsApp y panel administrativo con validación SHA-256 en GitHub Pages (`https://andresaguiarmarmol.github.io/landing-page-novaprint/`).
    * **Halterofilia Pro & Soluciones Cloud:** Aplicaciones web completas (JavaScript vanilla, Python, Reflex, PWAs con persistencia offline vía `localStorage`), integración con Google Cloud Console, OAuth 2.0, Google Drive API v3 y motores de extracción/OCR.
 
 ### Competencias Técnicas y Habilidades Blandas

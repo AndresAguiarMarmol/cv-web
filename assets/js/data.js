@@ -114,10 +114,10 @@ const PROFILE_DATA = {
 
   // 3. Categorías de Filtro Interactivo de Proyectos
   filterCategories: [
-    { id: "all", label: "Todos los Casos (17)", icon: "grid" },
+    { id: "all", label: "Todos los Casos (18)", icon: "grid" },
     { id: "gestion", label: "Gestión & ERP (5)", icon: "layers" },
     { id: "sports", label: "Software Deportivo (2)", icon: "activity" },
-    { id: "web", label: "Web, Cloud & Apps (5)", icon: "globe" },
+    { id: "web", label: "Web, Cloud & Apps (6)", icon: "globe" },
     { id: "leadership", label: "Soporte & Operaciones TI (3)", icon: "users" },
     { id: "dev", label: "Python & Sistemas Core (2)", icon: "code" }
   ],
@@ -190,7 +190,27 @@ const PROFILE_DATA = {
         "Emisión de tickets térmicos listos para operarios de taller y comprobantes de venta detallados para clientes."
       ]
     },
-    // 2. Bóveda Digital
+    // 2. Landing Page NovaPrint
+    {
+      id: "proj-landing-novaprint",
+      filterCategory: "web",
+      title: "Landing Page NovaPrint: Sitio Comercial Mobile-First, Galería Lightbox & Panel Admin SHA-256",
+      category: "Web Comercial & Conversión",
+      tag: "En Producción (GitHub Pages)",
+      liveUrl: "https://andresaguiarmarmol.github.io/landing-page-novaprint/",
+      visualBadge: "Catálogo Textil ➔ Galería Lightbox ➔ Cotizador WhatsApp ➔ Admin SHA-256",
+      impact: "Presencia digital de alta conversión desplegada en GitHub Pages con administración autónoma de textos y fotos",
+      summary: "Landing page comercial rápida y 100% responsiva (Mobile-First) para NovaPrint SpA en Santiago de Chile, especializada en estampado DTF y vinilo textil. Incluye catálogo de 6 líneas de prendas, planes de precios, galería filtrable con visor Lightbox, acordeón FAQ, cotizador rápido conectado a WhatsApp y panel de administración local protegido con hash SHA-256.",
+      problem: "El taller requería una vidriera digital profesional para captar clientes corporativos y minoristas en Santiago, facilitar cotizaciones rápidas por WhatsApp y permitir al propietario actualizar fotografías, precios y textos promocionales sin depender de un servidor backend ni de terceros.",
+      action: "Diseñé una arquitectura autocontenida en HTML5, CSS3 y JavaScript Vanilla desplegada en GitHub Pages; implementé una galería interactiva con filtros por categoría y visor modal Lightbox navegable por teclado; integré un cotizador dinámico que genera mensajes codificados para WhatsApp; y construí un panel administrativo oculto validado criptográficamente con SHA-256 y respaldo exportable en JSON.",
+      techStack: ["HTML5 Semántico", "CSS3 Mobile-First", "JavaScript ES6+ Vanilla", "Lightbox Modal", "Cotizador WhatsApp", "SHA-256 Admin Panel", "GitHub Pages"],
+      results: [
+        "Sitio web oficial activo y accesible públicamente en GitHub Pages sin costos de infraestructura.",
+        "Conversión directa de consultas desde catálogo y formulario hacia WhatsApp con datos prellenados.",
+        "Autonomía total del cliente para editar textos, precios y galería con respaldo/restauración en JSON."
+      ]
+    },
+    // 3. Bóveda Digital
     {
       id: "proj-boveda-digital",
       filterCategory: "web",
@@ -574,6 +594,11 @@ const PROFILE_DATA = {
       description: "Arquitectura y desarrollo de soluciones web completas, sistemas ERP comerciales, herramientas de ciberseguridad Zero-Knowledge, PWAs de finanzas familiares, software EdTech infantil y plataformas deportivas con persistencia offline.",
       highlights: [
         "Ventas NovaPrint: Suite ERP textil completa con cotizador técnico inteligente, cálculo de IVA chileno (19%), enlace Prenda-Color-Talla y tickets térmicos de producción.",
+        {
+          text: "Landing Page NovaPrint: Sitio web comercial Mobile-First para NovaPrint SpA (estampado DTF y vinilo textil) con catálogo de productos, galería Lightbox filtrable, cotizador rápido integrado a WhatsApp y panel administrativo con validación SHA-256 en GitHub Pages.",
+          url: "https://andresaguiarmarmol.github.io/landing-page-novaprint/",
+          urlLabel: "Ver sitio en vivo"
+        },
         "Bóveda Digital: Wallet segura de documentos con Web Crypto API (cifrado simétrico AES-256-GCM y PBKDF2), arquitectura Zero-Knowledge y persistencia en IndexedDB.",
         "Contabilidad Personal: PWA de finanzas familiares con cálculo de patrimonio neto en tiempo real, presupuestos mensuales con semáforo tricolor (≤75%, >75%, >100%), metas de ahorro y sincronización a PostgreSQL en Supabase.",
         "Aprendiendo a Leer: Web interactiva de alfabetización infantil con diccionario fonético autónomo de 27 letras, interfaz táctil ergonómica (≥44px), control de práctica sin error y racha diaria 🔥.",

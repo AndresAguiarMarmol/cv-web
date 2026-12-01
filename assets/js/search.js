@@ -188,7 +188,21 @@
   }
 
   /**
+   * Extrae el texto evaluable de un logro (string u objeto estructurado { text, url }).
+   * @param {string|{text?: string, url?: string, urlLabel?: string}} logro
+   * @returns {string}
+   */
+  function obtenerTextoLogro(logro) {
+    if (typeof logro === 'string') return logro;
+    if (logro && typeof logro === 'object' && typeof logro.text === 'string') {
+      return logro.text;
+    }
+    return '';
+  }
+
+  /**
    * Filtra las experiencias laborales evaluando rol, empresa, descripción y logros.
+   * Soporta logros en formato string y { text, url, urlLabel }, preservando intacta la URL.
    * @param {Array} experience
    * @param {string} busqueda
    * @returns {Array} Experiencias filtradas y resaltadas
@@ -202,7 +216,7 @@
       const enEmpresa = coincideTexto(exp.company, terminoLimpio);
       const enRol = coincideTexto(exp.role, terminoLimpio);
       const enDescripcion = coincideTexto(exp.description, terminoLimpio);
-      const enLogros = Array.isArray(exp.highlights) && exp.highlights.some(h => coincideTexto(h, terminoLimpio));
+      const enLogros = Array.isArray(exp.highlights) && exp.highlights.some(h => coincideTexto(obtenerTextoLogro(h), terminoLimpio));
       return enEmpresa || enRol || enDescripcion || enLogros;
     }).map(exp => {
       return {
@@ -210,7 +224,18 @@
         company: resaltarCoincidencias(exp.company, busqueda),
         role: resaltarCoincidencias(exp.role, busqueda),
         description: resaltarCoincidencias(exp.description, busqueda),
-        highlights: Array.isArray(exp.highlights) ? exp.highlights.map(h => resaltarCoincidencias(h, busqueda)) : []
+        highlights: Array.isArray(exp.highlights) ? exp.highlights.map(h => {
+          if (typeof h === 'string') {
+            return resaltarCoincidencias(h, busqueda);
+          }
+          if (h && typeof h === 'object' && typeof h.text === 'string') {
+            return {
+              ...h,
+              text: resaltarCoincidencias(h.text, busqueda)
+            };
+          }
+          return h;
+        }) : []
       };
     });
   }

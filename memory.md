@@ -54,6 +54,14 @@ Decisiones ya tomadas que deben respetarse salvo indicación explícita del usua
 
 Añadir una entrada nueva arriba del todo por cada tarea terminada.
 
+### 2026-12-01 — Implementación Spec 006: Enlaces de Acceso en Vivo (Bóveda Digital, Halterofilia Pro y Contabilidad Personal)
+- Ejecutada bajo metodología **SDD** en `specs/006-enlaces-apps-en-vivo/` (`spec.md`, `plan.md`, `tasks.md`).
+- Incorporados los enlaces verificados (HTTP 200 en GitHub Pages) tanto en **Casos de Éxito** (`liveUrl` en tarjetas y modales STAR) como en **Trayectoria** (`experience[0].highlights`, *"Desarrollador de Software Independiente & Arquitectura Cloud"*) en [assets/js/data.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/data.js):
+  1. **Bóveda Digital:** `https://andresaguiarmarmol.github.io/boveda-digital/`
+  2. **Contabilidad Personal:** `https://andresaguiarmarmol.github.io/contabilidad-personal/`
+  3. **Halterofilia Pro:** `https://andresaguiarmarmol.github.io/halterofilia-app/` *(añadida también su viñeta propia en Trayectoria)*.
+- Actualizada [.agents/skills/sdd/SKILL.md](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/.agents/skills/sdd/SKILL.md) y ampliada la suite [tests/search.test.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/tests/search.test.js) verificando preservación de las 3 URLs ante búsquedas con y sin tildes (**23/23 tests en verde**).
+
 ### 2026-12-01 — Implementación Spec 005: Incorporación de Landing Page NovaPrint con Enlace en Vivo
 - Ejecutada bajo metodología **SDD** en `specs/005-landing-page-novaprint/` (`spec.md`, `plan.md`, `tasks.md`).
 - Incorporado **Landing Page NovaPrint** con enlace directo `https://andresaguiarmarmol.github.io/landing-page-novaprint/`:

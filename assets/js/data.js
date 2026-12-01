@@ -217,6 +217,7 @@ const PROFILE_DATA = {
       title: "Bóveda Digital: Wallet Segura de Documentos con Cifrado AES-256-GCM",
       category: "Ciberseguridad & PWA",
       tag: "Arquitectura Zero-Knowledge",
+      liveUrl: "https://andresaguiarmarmol.github.io/boveda-digital/",
       visualBadge: "PIN Maestro ➔ PBKDF2 (100k) ➔ AES-GCM 256-bit ➔ IndexedDB Offline",
       impact: "Almacenamiento seguro 100% offline con estándar criptográfico militar y cero exposición de datos",
       summary: "Aplicación web securizada diseñada para almacenar, organizar y consultar documentos sensibles (cédulas, pasaportes, licencias, tarjetas y pólizas) con acceso offline, derivación de claves PBKDF2 y cifrado simétrico AES-256-GCM en el cliente.",
@@ -236,6 +237,7 @@ const PROFILE_DATA = {
       title: "Contabilidad Personal: PWA de Finanzas Familiares, Presupuestos & Patrimonio Neto",
       category: "PWA Finanzas & Gestión Patrimonial",
       tag: "Offline-First & Supabase Sync",
+      liveUrl: "https://andresaguiarmarmol.github.io/contabilidad-personal/",
       visualBadge: "Multicuenta ➔ Patrimonio Neto ➔ Semáforo Presupuestos (≤75%, >75%, >100%) ➔ Metas Ahorro",
       impact: "Control del flujo de caja, monitoreo de patrimonio neto y cumplimiento de metas de ahorro 100% offline o en la nube",
       summary: "Aplicación web progresiva (PWA) para la administración integral de finanzas personales y familiares sin costo de suscripción. Permite conciliar múltiples cuentas (efectivo, bancos, tarjetas de crédito, billeteras digitales), calcular el patrimonio neto en tiempo real, asignar presupuestos mensuales por categoría con semáforo de alerta temprana y definir metas de ahorro acumulativas con respaldo JSON/CSV y sincronización a PostgreSQL en Supabase.",
@@ -370,6 +372,7 @@ const PROFILE_DATA = {
       title: "Halterofilia Pro: Aplicación de Gestión y Monitoreo para Atletas Olímpicos",
       category: "Desarrollo Web & Deporte",
       tag: "En Operación Activa",
+      liveUrl: "https://andresaguiarmarmol.github.io/halterofilia-app/",
       visualBadge: "Atletas ➔ 1RM Dinámico ➔ Métricas Snatch & Clean & Jerk ➔ Offline Storage",
       impact: "Seguimiento digitalizado de marcas y cargas de entrenamiento en tiempo real",
       summary: "Aplicación web desarrollada con HTML, CSS y JavaScript moderno diseñada específicamente para que atletas de halterofilia gestionen y monitoreen de manera precisa su progreso en distintas disciplinas olímpicas, con persistencia local.",
@@ -599,11 +602,24 @@ const PROFILE_DATA = {
           url: "https://andresaguiarmarmol.github.io/landing-page-novaprint/",
           urlLabel: "Ver sitio en vivo"
         },
-        "Bóveda Digital: Wallet segura de documentos con Web Crypto API (cifrado simétrico AES-256-GCM y PBKDF2), arquitectura Zero-Knowledge y persistencia en IndexedDB.",
-        "Contabilidad Personal: PWA de finanzas familiares con cálculo de patrimonio neto en tiempo real, presupuestos mensuales con semáforo tricolor (≤75%, >75%, >100%), metas de ahorro y sincronización a PostgreSQL en Supabase.",
+        {
+          text: "Bóveda Digital: Wallet segura de documentos con Web Crypto API (cifrado simétrico AES-256-GCM y PBKDF2), arquitectura Zero-Knowledge y persistencia en IndexedDB.",
+          url: "https://andresaguiarmarmol.github.io/boveda-digital/",
+          urlLabel: "Ver sitio en vivo"
+        },
+        {
+          text: "Contabilidad Personal: PWA de finanzas familiares con cálculo de patrimonio neto en tiempo real, presupuestos mensuales con semáforo tricolor (≤75%, >75%, >100%), metas de ahorro y sincronización en la nube.",
+          url: "https://andresaguiarmarmol.github.io/contabilidad-personal/",
+          urlLabel: "Ver sitio en vivo"
+        },
         "Aprendiendo a Leer: Web interactiva de alfabetización infantil con diccionario fonético autónomo de 27 letras, interfaz táctil ergonómica (≥44px), control de práctica sin error y racha diaria 🔥.",
         "Curriculum Vitae & Portfolio Web: Plataforma web interactiva desarrollada con metodología SDD, 14/14 pruebas unitarias nativas, motor de búsqueda con normalización diacrítica, soporte bilingüe dual ES/EN y exportador JSON ATS.",
         "Administración Dojo Karate La Reina: SPA de tesorería y cobranza programada (Día 3 a la 01:00 AM), conciliación multicuenta (Banco Estado, Banco Santander Fondo de Reserva), becas y arrastre de deudas.",
+        {
+          text: "Halterofilia Pro: Aplicación web de gestión y monitoreo para atletas de levantamiento olímpico con cálculo dinámico de 1RM, métricas Snatch & Clean & Jerk y persistencia offline.",
+          url: "https://andresaguiarmarmol.github.io/halterofilia-app/",
+          urlLabel: "Ver sitio en vivo"
+        },
         "Gimnasio Pro: Plataforma de fuerza y biomecánica con 12 movimientos canónicos, cálculo de tonelaje, conversión KG/LBS y licenciamiento offline mediante firma SHA-256 sobre hardware.",
         "Momentos Cookie: PWA offline de control de pedidos para taller de repostería con semáforo de producción en 4 niveles de prioridad y mensajería WhatsApp.",
         "Integración Cloud & APIs: Configuración en Google Cloud Console, flujos OAuth 2.0, consumo de Google Drive API v3 y pipelines en Python para extracción y OCR de documentos."

@@ -163,6 +163,38 @@ test('filtrarExperiencia: soporta logros estructurados con URL preservando intac
   assert.match(res[0].highlights[1].text, /Landing Page <mark class="search-highlight">NovaPrint<\/mark>/);
 });
 
+test('filtrarExperiencia: preserva intactas las URLs de Bóveda Digital, Contabilidad Personal y Halterofilia Pro', () => {
+  const urls = {
+    boveda: 'https://andresaguiarmarmol.github.io/boveda-digital/',
+    contabilidad: 'https://andresaguiarmarmol.github.io/contabilidad-personal/',
+    halterofilia: 'https://andresaguiarmarmol.github.io/halterofilia-app/'
+  };
+  const experiences = [
+    {
+      company: 'Proyectos Digitales',
+      role: 'Desarrollador de Software Independiente & Arquitectura Cloud',
+      description: 'Desarrollo independiente',
+      highlights: [
+        { text: 'Bóveda Digital: Wallet segura con AES-256-GCM.', url: urls.boveda, urlLabel: 'Ver sitio en vivo' },
+        { text: 'Contabilidad Personal: PWA de finanzas familiares.', url: urls.contabilidad, urlLabel: 'Ver sitio en vivo' },
+        { text: 'Halterofilia Pro: Monitoreo para atletas olímpicos.', url: urls.halterofilia, urlLabel: 'Ver sitio en vivo' }
+      ]
+    }
+  ];
+
+  const rBoveda = filtrarExperiencia(experiences, 'boveda');
+  assert.equal(rBoveda[0].highlights[0].url, urls.boveda);
+  assert.match(rBoveda[0].highlights[0].text, /<mark class="search-highlight">Bóveda<\/mark>/);
+
+  const rConta = filtrarExperiencia(experiences, 'contabilidad');
+  assert.equal(rConta[0].highlights[1].url, urls.contabilidad);
+  assert.match(rConta[0].highlights[1].text, /<mark class="search-highlight">Contabilidad<\/mark>/);
+
+  const rHalt = filtrarExperiencia(experiences, 'halterofilia');
+  assert.equal(rHalt[0].highlights[2].url, urls.halterofilia);
+  assert.match(rHalt[0].highlights[2].text, /<mark class="search-highlight">Halterofilia<\/mark>/);
+});
+
 test('calcularTotalCoincidencias: suma exactamente habilidades, proyectos y experiencias', () => {
   const habilidades = { 'Lenguajes': ['Python'], 'Datos': ['SQL', 'PostgreSQL'] }; // 3
   const proyectos = [{ id: 'p1' }, { id: 'p2' }]; // 2

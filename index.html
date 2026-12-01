@@ -64,7 +64,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
 
       <!-- Logotipo / Identidad -->
-      <a href="#" class="flex items-center gap-2.5 group">
+      <a href="#hero" data-tab="hero" class="flex items-center gap-2.5 group shrink-0">
         <span
           class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
           AA
@@ -79,17 +79,23 @@
       </a>
 
       <!-- Navegación de Escritorio -->
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#resumen" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_summary">Resumen 30s</a>
-        <a href="#pilares"
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-3 lg:gap-4 text-xs lg:text-sm font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
+        <a href="#hero" data-tab="hero" aria-current="page" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_home">Inicio</a>
+        <a href="#resumen" data-tab="resumen" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_summary">Resumen 30s</a>
+        <a href="#pilares" data-tab="pilares"
           class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_pillars">Especialidad</a>
-        <a href="#proyectos" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_projects_title">Casos de Éxito</a>
-        <a href="#skills" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_skills">Stack Técnico</a>
-        <a href="#trayectoria"
+        <a href="#proyectos" data-tab="proyectos" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_projects_title">Casos de Éxito</a>
+        <a href="#skills" data-tab="skills" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_skills">Stack Técnico</a>
+        <a href="#trayectoria" data-tab="trayectoria"
           class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_experience">Trayectoria</a>
-        <a href="#certificaciones"
+        <a href="#certificaciones" data-tab="certificaciones"
           class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_certs">Formación</a>
-        <a href="#contacto" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_contact">Contacto</a>
+        <a href="#buscar" data-tab="buscar"
+          class="nav-link inline-flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-i18n="nav_search">Buscar</span>
+        </a>
+        <a href="#contacto" data-tab="contacto" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="nav_contact">Contacto</a>
       </nav>
 
       <!-- Botones de Acción (Idioma, Tema & CV) -->
@@ -126,19 +132,26 @@
     <!-- Menú Desplegable Móvil -->
     <div id="mobile-menu"
       class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 pt-2 pb-6 space-y-3">
-      <a href="#resumen"
+      <a href="#hero" data-tab="hero" aria-current="page"
+        class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_home">Inicio</a>
+      <a href="#resumen" data-tab="resumen"
         class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_summary">⚡ Resumen en 30s</a>
-      <a href="#pilares"
+      <a href="#pilares" data-tab="pilares"
         class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_pillars">Especialidad</a>
-      <a href="#proyectos"
+      <a href="#proyectos" data-tab="proyectos"
         class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_projects_title">Casos de Éxito</a>
-      <a href="#skills"
+      <a href="#skills" data-tab="skills"
         class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_skills">Stack Técnico</a>
-      <a href="#trayectoria"
+      <a href="#trayectoria" data-tab="trayectoria"
         class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_experience">Trayectoria</a>
-      <a href="#certificaciones"
-        class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_certs">Certificaciones</a>
-      <a href="#contacto"
+      <a href="#certificaciones" data-tab="certificaciones"
+        class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_certs">Formación</a>
+      <a href="#buscar" data-tab="buscar"
+        class="mobile-nav-link flex items-center gap-2 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600">
+        <i data-lucide="search" class="w-4 h-4 text-blue-500" aria-hidden="true"></i>
+        <span data-i18n="nav_search">Buscar</span>
+      </a>
+      <a href="#contacto" data-tab="contacto"
         class="mobile-nav-link block py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600" data-i18n="nav_contact">Contacto</a>
 
       <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 sm:gap-3">
@@ -164,10 +177,10 @@
   <!-- =======================================================================
        Contenido Principal
        ======================================================================= -->
-  <main class="pt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+  <main class="pt-24 pb-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-5rem)]">
 
     <!-- Hero Section -->
-    <section id="hero" class="pt-6 sm:pt-12 pb-8">
+    <section id="hero" data-tab-panel class="pt-6 sm:pt-12 pb-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
         <!-- Columna Izquierda: Presentación -->
@@ -226,10 +239,10 @@
 
           <!-- Botones CTA -->
           <div class="flex flex-wrap items-center gap-3 mb-10">
-            <a href="#proyectos"
+            <a href="#proyectos" data-tab="proyectos"
               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all">
               <span data-i18n="cta_projects">Ver Casos de Éxito</span>
-              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
             <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md transition-colors">
@@ -320,7 +333,7 @@
     <!-- =======================================================================
          Resumen Ejecutivo en 30 Segundos & Tecnologías Principales
          ======================================================================= -->
-    <section id="resumen" class="scroll-mt-20 space-y-8">
+    <section id="resumen" data-tab-panel hidden class="scroll-mt-20 space-y-8">
       <!-- Contenedor del Elevator Pitch -->
       <div id="executive-pitch-container"></div>
 
@@ -335,7 +348,7 @@
     </section>
 
     <!-- Pilares de Especialización (Core Pillars) -->
-    <section id="pilares" class="scroll-mt-20">
+    <section id="pilares" data-tab-panel hidden class="scroll-mt-20">
       <div class="mb-10">
         <div class="section-tag">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
@@ -358,7 +371,7 @@
     <!-- =======================================================================
          Buscador Global & Filtros en Tiempo Real
          ======================================================================= -->
-    <section id="search-section" class="scroll-mt-20 print:hidden" aria-label="Buscador del Portfolio">
+    <section id="search-section" data-tab-panel hidden class="scroll-mt-20 print:hidden" aria-label="Buscador del Portfolio">
       <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
           <div class="flex items-center gap-2.5">
@@ -450,7 +463,7 @@
     </section>
 
     <!-- Casos de Estudio & Proyectos Destacados -->
-    <section id="proyectos" class="scroll-mt-20">
+    <section id="proyectos" data-tab-panel hidden class="scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
         <div>
           <div class="section-tag">
@@ -482,7 +495,7 @@
     </section>
 
     <!-- Habilidades Técnicas & Herramientas -->
-    <section id="skills" class="scroll-mt-20">
+    <section id="skills" data-tab-panel hidden class="scroll-mt-20">
       <div class="mb-10">
         <div class="section-tag">
           <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
@@ -502,7 +515,7 @@
     </section>
 
     <!-- Trayectoria Profesional (Timeline) -->
-    <section id="trayectoria" class="scroll-mt-20">
+    <section id="trayectoria" data-tab-panel hidden class="scroll-mt-20">
       <div class="mb-10">
         <div class="section-tag">
           <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
@@ -524,7 +537,7 @@
     </section>
 
     <!-- Certificaciones & Educación -->
-    <section id="certificaciones" class="scroll-mt-20">
+    <section id="certificaciones" data-tab-panel hidden class="scroll-mt-20">
       <div class="mb-10">
         <div class="section-tag">
           <i data-lucide="award" class="w-3.5 h-3.5"></i>
@@ -562,7 +575,7 @@
     </section>
 
     <!-- Aptitudes, Idiomas & Intereses -->
-    <section id="aptitudes" class="scroll-mt-20">
+    <section id="aptitudes" data-tab-panel hidden class="scroll-mt-20">
       <div class="mb-10">
         <div class="section-tag">
           <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
@@ -614,7 +627,7 @@
     </section>
 
     <!-- Contacto & Formulario -->
-    <section id="contacto" class="scroll-mt-20 pb-16">
+    <section id="contacto" data-tab-panel hidden class="scroll-mt-20 pb-16">
       <div
         class="bg-gradient-to-br from-blue-50 to-indigo-50/50 dark:from-slate-800/60 dark:to-slate-900/80 rounded-3xl p-8 sm:p-12 border border-blue-100 dark:border-slate-700/80 shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -911,7 +924,7 @@
           Imprimir / Guardar en PDF
         </button>
         <span>•</span>
-        <a href="#hero" class="hover:text-blue-600 transition-colors" data-i18n="footer_back_to_top">Volver arriba ↑</a>
+        <a href="#hero" data-tab="hero" class="hover:text-blue-600 transition-colors" data-i18n="footer_back_to_top">Volver arriba ↑</a>
       </div>
     </div>
   </footer>
@@ -947,7 +960,7 @@
       <i data-lucide="download" class="w-4 h-4"></i>
       <span class="sr-only">Descargar CV</span>
     </button>
-    <a href="#hero"
+    <a href="#hero" data-tab="hero"
       class="p-2.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition-colors"
       title="Volver al inicio"
       data-i18n-title="floating_top">
@@ -960,6 +973,7 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/search.js"></script>
+  <script src="assets/js/tabs.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 

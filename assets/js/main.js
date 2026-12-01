@@ -7,6 +7,15 @@ let currentFilter = 'all';
 let currentSearchQuery = '';
 let currentLanguage = 'es';
 let currentTargetRole = 'soporte';
+let currentTab = 'hero';
+let lastSearchContext = {
+  activo: false,
+  tieneProyectos: false,
+  tieneSkills: false,
+  tieneExperiencia: false
+};
+let resetSearchCallback = null;
+let rerunSearchCallback = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -20,9 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
   renderExperience();
   setupSearch();
   setupNavigation();
+  initTabs();
   setupModals();
   setupContactForm();
   setupCopyEmail();
+  setupPrintIntegrity();
 
   // Inicializar íconos Lucide si están disponibles
   if (window.lucide) {
@@ -732,6 +743,12 @@ function setupSearch() {
     }
 
     if (!cleanQuery) {
+      lastSearchContext = {
+        activo: false,
+        tieneProyectos: false,
+        tieneSkills: false,
+        tieneExperiencia: false
+      };
       if (counterContainer) {
         counterContainer.classList.add('hidden');
         counterContainer.classList.remove('inline-flex');
@@ -740,6 +757,9 @@ function setupSearch() {
       renderTechnicalSkills(PROFILE_DATA.technicalSkills);
       renderProjects(currentFilter, '');
       renderExperience(PROFILE_DATA.experience);
+      if (currentTab === 'buscar') {
+        applyTabVisibility();
+      }
       if (window.lucide) window.lucide.createIcons();
       return;
     }
@@ -748,6 +768,13 @@ function setupSearch() {
     const filteredProjects = SearchModule.filtrarProyectos(PROFILE_DATA.projects, currentFilter, cleanQuery);
     const filteredExp = SearchModule.filtrarExperiencia(PROFILE_DATA.experience, cleanQuery);
     const total = SearchModule.calcularTotalCoincidencias(filteredSkills, filteredProjects, filteredExp);
+
+    lastSearchContext = {
+      activo: true,
+      tieneProyectos: filteredProjects.length > 0,
+      tieneSkills: Object.keys(filteredSkills).length > 0,
+      tieneExperiencia: filteredExp.length > 0
+    };
 
     if (total === 0) {
       if (counterContainer) {
@@ -781,10 +808,24 @@ function setupSearch() {
       renderExperience(filteredExp);
     }
 
+    if (currentTab === 'buscar') {
+      applyTabVisibility();
+    }
+
     if (window.lucide) {
       window.lucide.createIcons();
     }
   }
+
+  resetSearchCallback = function () {
+    searchInput.value = '';
+    executeSearch('');
+  };
+
+  rerunSearchCallback = function (savedQuery) {
+    searchInput.value = savedQuery;
+    executeSearch(savedQuery);
+  };
 
   // Evento de entrada de texto
   searchInput.addEventListener('input', (e) => {
@@ -831,48 +872,154 @@ function setupSearch() {
 }
 
 /* ==========================================================================
-   Configuración de Navegación & Mobile Menu
+   Navegación Exclusiva por Pestañas (Spec 004) & Menú Móvil
    ========================================================================== */
+function applyTabVisibility() {
+  const visibleSections = (typeof TabsModule !== 'undefined')
+    ? TabsModule.obtenerSeccionesVisibles(
+        currentTab,
+        currentTab === 'buscar' ? lastSearchContext : undefined
+      )
+    : [currentTab];
+
+  const panels = document.querySelectorAll('main > section[data-tab-panel]');
+  panels.forEach(panel => {
+    const shouldShow = visibleSections.includes(panel.id);
+    const wasHidden = panel.hidden;
+    panel.hidden = !shouldShow;
+    panel.setAttribute('aria-hidden', String(!shouldShow));
+
+    if (shouldShow && wasHidden) {
+      panel.classList.remove('tab-panel-enter');
+      void panel.offsetWidth;
+      panel.classList.add('tab-panel-enter');
+    } else if (!shouldShow) {
+      panel.classList.remove('tab-panel-enter');
+    }
+  });
+
+  // Sincronizar indicador semántico aria-current="page" en escritorio y móvil
+  const navItems = document.querySelectorAll('.nav-link[data-tab], .mobile-nav-link[data-tab]');
+  navItems.forEach(link => {
+    if (link.getAttribute('data-tab') === currentTab) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+window.setActiveTab = function(tabId, options = {}) {
+  const { pushHistory = true, scrollTop = true } = options;
+  const targetTab = (typeof TabsModule !== 'undefined')
+    ? TabsModule.normalizarPestana(tabId)
+    : (tabId || 'hero');
+  const previousTab = currentTab;
+
+  // Al salir de la pestaña Buscar hacia otra pestaña, restaurar vistas sin filtro de texto residual
+  if (previousTab === 'buscar' && targetTab !== 'buscar' && currentSearchQuery && typeof resetSearchCallback === 'function') {
+    resetSearchCallback();
+  }
+
+  currentTab = targetTab;
+  applyTabVisibility();
+
+  // Cerrar menú móvil si estuviera abierto
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+    mobileMenu.classList.add('hidden');
+  }
+  if (mobileMenuBtn) {
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  // Registrar historial para soporte de botones Atrás/Adelante del navegador
+  if (pushHistory && targetTab !== previousTab) {
+    try {
+      window.history.pushState({ tab: targetTab }, '', `#${targetTab}`);
+    } catch (e) {
+      // Tolerante a restricciones de historial en entornos locales
+    }
+  }
+
+  if (scrollTop) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Enfocar automáticamente el campo de búsqueda al abrir la pestaña Buscar
+  if (targetTab === 'buscar') {
+    const searchInput = document.getElementById('global-search-input');
+    if (searchInput) {
+      setTimeout(() => searchInput.focus(), 50);
+    }
+  }
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+};
+
+function initTabs() {
+  currentTab = (typeof TabsModule !== 'undefined') ? TabsModule.PESTANA_INICIAL : 'hero';
+  applyTabVisibility();
+
+  // Garantizar arranque limpio en la pantalla de Inicio (#hero) sin scroll previo
+  try {
+    window.history.replaceState({ tab: currentTab }, '', window.location.pathname + window.location.search);
+  } catch (e) {}
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  window.addEventListener('popstate', (event) => {
+    const target = (event.state && event.state.tab)
+      ? event.state.tab
+      : (typeof TabsModule !== 'undefined' ? TabsModule.normalizarPestana(window.location.hash) : 'hero');
+    window.setActiveTab(target, { pushHistory: false, scrollTop: true });
+  });
+}
+
 function setupNavigation() {
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-      mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
       mobileMenu.classList.toggle('hidden');
-    });
-
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
     });
   }
 
-  // Resaltado de enlace activo mediante IntersectionObserver
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const currentId = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${currentId}`) {
-            link.classList.add('text-blue-600', 'dark:text-blue-400', 'font-semibold');
-          } else {
-            link.classList.remove('text-blue-600', 'dark:text-blue-400', 'font-semibold');
-          }
-        });
-      }
+  // Interceptar todos los disparadores de pestañas (navbar escritorio, móvil, logo, CTAs, footer y FAB)
+  document.querySelectorAll('[data-tab]').forEach(trigger => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      const tabId = trigger.getAttribute('data-tab');
+      window.setActiveTab(tabId, { pushHistory: true, scrollTop: true });
     });
-  }, { threshold: 0.25 });
+  });
+}
 
-  sections.forEach(section => observer.observe(section));
+/* ==========================================================================
+   Integridad del CV completo al imprimir / exportar PDF
+   ========================================================================== */
+function setupPrintIntegrity() {
+  let savedQueryBeforePrint = '';
+
+  window.addEventListener('beforeprint', () => {
+    if (currentSearchQuery && typeof resetSearchCallback === 'function') {
+      savedQueryBeforePrint = currentSearchQuery;
+      resetSearchCallback();
+    }
+  });
+
+  window.addEventListener('afterprint', () => {
+    if (savedQueryBeforePrint && typeof rerunSearchCallback === 'function') {
+      const queryToRestore = savedQueryBeforePrint;
+      savedQueryBeforePrint = '';
+      rerunSearchCallback(queryToRestore);
+    }
+  });
 }
 
 /* ==========================================================================

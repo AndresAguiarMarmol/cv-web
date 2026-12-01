@@ -34,7 +34,10 @@ El sitio permite a reclutadores, líderes técnicos y clientes:
 - **CSS personalizado:** `assets/css/custom.css` para variables de tema, efectos de glassmorphism, animaciones, modales nativos y reglas críticas de impresión (`@media print`).
 - **JavaScript Vanilla puro (sin compilación ni bundlers):**
   - `assets/js/data.js`: Fuente única de la verdad (**Single Source of Truth**) que contiene el objeto global `PROFILE_DATA`.
-  - `assets/js/main.js`: Lógica de hidratación dinámica del DOM, gestión de tema, filtros, modales y eventos interactivos.
+  - `assets/js/i18n.js`: Catálogo bilingüe (ES/EN) y funciones puras de internacionalización (`window.I18nModule`).
+  - `assets/js/search.js`: Funciones puras de búsqueda, normalización diacrítica y resaltado (`window.SearchModule`).
+  - `assets/js/tabs.js`: Funciones puras de navegación exclusiva por pestañas e inicio aislado (`window.TabsModule`).
+  - `assets/js/main.js`: Lógica de hidratación dinámica del DOM, gestión de tema, pestañas, filtros, modales y eventos interactivos.
 - **Iconografía:** Lucide Icons cargado vía CDN (`window.lucide.createIcons()`).
 - **Compatibilidad directa:** Debe poder visualizarse abriendo `index.html` con doble clic (`file://`) o mediante un servidor estático ligero (`npx serve`, `python -m http.server`).
 
@@ -52,12 +55,13 @@ El sitio permite a reclutadores, líderes técnicos y clientes:
 ---
 
 ## Cómo probar
-1. **Navegación general:** Abrir `index.html` en el navegador y verificar que la consola no tenga errores ni advertencias.
-2. **Tema Claro / Oscuro:** Probar el botón de cambio de tema (en escritorio y en menú móvil) y comprobar que persista al recargar la página (`localStorage.getItem('theme')`).
-3. **Filtros de proyectos:** Probar los botones de filtro en la sección de proyectos (Todos, IA, Python, Sistemas Core, etc.) y abrir modales de detalle STAR comprobando cierre con botón ✖, fondo o Escape.
-4. **Validación de certificaciones:** Probar los enlaces para abrir certificados oficiales en PDF y páginas de validación.
-5. **Comprobación de impresión (PDF):** Presionar `Ctrl + P` o el botón "Descargar CV" para verificar la previsualización del documento impreso.
-6. **Vista móvil:** Probar con la herramienta de emulación móvil de DevTools (375x667px o 390x844px) comprobando el menú hamburguesa.
+1. **Inicio aislado y navegación por pestañas:** Abrir `index.html` y verificar que al arrancar se muestra únicamente la pantalla de **Inicio** (`#hero`) sin permitir scroll hacia abajo a otras secciones. Probar cada opción del menú (Inicio, Resumen 30s, Especialidad, Casos de Éxito, Stack Técnico, Trayectoria, Formación, Buscar y Contacto) comprobando que solo se muestra la pestaña activa, que el indicador `aria-current="page"` se actualiza y que los botones Atrás/Adelante del navegador funcionan sin errores en consola.
+2. **Pestaña Buscar:** Abrir la opción **Buscar** en la barra superior, escribir términos (ej. `Python`, `Contabilidad`, `Alcasa`) y comprobar que debajo del buscador se despliegan solo las secciones con coincidencias resaltadas.
+3. **Tema Claro / Oscuro e Idioma ES/EN:** Probar los botones de cambio de tema e idioma (en escritorio y menú móvil) y comprobar persistencia al recargar (`localStorage.getItem('theme')`, `localStorage.getItem('cv-web-lang')`).
+4. **Filtros de proyectos:** Probar los botones de filtro en la pestaña **Casos de Éxito** y abrir modales de detalle STAR comprobando cierre con botón ✖, fondo o Escape.
+5. **Validación de certificaciones:** Abrir la pestaña **Formación** (que agrupa Certificaciones, Educación y Aptitudes) y probar los enlaces para abrir certificados oficiales en PDF y páginas de validación.
+6. **Comprobación de impresión (PDF):** Desde cualquier pestaña (incluido Inicio), presionar `Ctrl + P` o el botón "Descargar CV" para verificar que el documento impreso incluye **todas las secciones del CV completas**.
+7. **Vista móvil y pruebas unitarias:** Probar en emulación móvil (375x667px o 390x844px) verificando el cierre automático del menú hamburguesa al cambiar de pestaña, y ejecutar `node --test` (100% verde).
 
 ---
 

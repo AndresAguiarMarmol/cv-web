@@ -15,8 +15,8 @@ Registro de todo lo que debe preservarse entre sesiones de trabajo: arquitectura
   - **Valores posibles:** `"es"` | `"en"`
   - **Comportamiento:** Si no existe la clave guardada, se evalúa `navigator.language`; si comienza por `"en"` se selecciona `"en"`, en cualquier otro caso recurre a `"es"`. Al pulsar el selector de idioma `#lang-toggle` / `#lang-toggle-mobile`, se almacena la selección para futuras visitas con tolerancia a modo incógnito.
 
-### B. Fuente única de datos (`PROFILE_DATA`)
-Toda la información del profesional se encuentra centralizada en `assets/js/data.js` bajo el objeto global `PROFILE_DATA`:
+### B. Fuente única de datos (`PROFILE_DATA` en Cloud Firestore + respaldo local)
+Toda la información del profesional está almacenada en **Cloud Firestore** (`cv-web-andres-aguiar`, región `southamerica-west1`, edición `STANDARD`) en el documento público de solo lectura **`/cv_profile/main`**, con respaldo local/offline sincronizado en `assets/js/data.js` bajo el objeto global `PROFILE_DATA` (y script de migración `scripts/migrate-to-firestore.mjs`):
 
 | Sección en `PROFILE_DATA` | Tipo de dato | Descripción |
 | :--- | :--- | :--- |
@@ -47,12 +47,27 @@ Decisiones ya tomadas que deben respetarse salvo indicación explícita del usua
 - **Internacionalización de interfaz (UI Chrome):** El catálogo bilingüe y funciones puras de i18n residen en `assets/js/i18n.js` con paridad estricta de claves. Solo se traduce el UI Chrome (navegación, botones, buscador, etiquetas de sección, accesibilidad y toasts), preservando el cuerpo técnico en español original por acuerdo explícito para no desvirtuar los logros y métricas STAR.
 - **Integridad de impresión:** Las reglas en `assets/css/custom.css` aseguran que al imprimir o guardar en PDF (Ctrl + P), todas las secciones del CV (`main > section[data-tab-panel]:not(#search-section)`) y los elementos filtrados temporalmente permanezcan siempre visibles (`display: block !important`) para generar un currículum completo, complementado por los listeners `beforeprint` / `afterprint` en `main.js`.
 - **Navegación exclusiva por pestañas (Inicio aislado — Spec 004):** La aplicación funciona como SPA por vistas controlada por `assets/js/tabs.js` (`window.TabsModule`) y orquestada en `assets/js/main.js`. Al iniciar, muestra únicamente la pantalla de **Inicio** (`#hero`) ocultando con el atributo nativo `hidden` el resto de paneles para impedir el scroll vertical hacia otras secciones. Cada opción de navegación (`hero`, `resumen`, `pilares`, `proyectos`, `skills`, `trayectoria`, `certificaciones`, `buscar`, `contacto`) activa exclusivamente su vista con indicador accesible `aria-current="page"` (subrayado/borde WCAG 1.4.1 compatible con `forced-colors`). La pestaña **Formación** (`certificaciones`) agrupa `#certificaciones` y `#aptitudes`; la pestaña **Buscar** (`buscar`) muestra `#search-section` y despliega debajo solo las secciones coincidentes cuando hay búsqueda activa. Soporta historial del navegador (`pushState`/`popstate`).
+- **Infraestructura Firebase (Cloud Firestore + Firebase Hosting — Spec 007):**
+  - **Proyecto dedicado:** `cv-web-andres-aguiar` (Hosting oficial: `https://cv-web-andres-aguiar.web.app`).
+  - **Base de datos:** Cloud Firestore `(default)`, edición `STANDARD`, región `southamerica-west1` (Santiago, Chile). Documento singleton `/cv_profile/main`.
+  - **Seguridad (`firestore.rules`):** Lectura pública (`allow get: if true`) restringida exclusivamente a `/cv_profile/main`; enumeración de colección (`list`) y escrituras desde clientes (`create`, `update`, `delete`) bloqueadas (`403`), con denegación global por defecto.
+  - **Carga sin compilación y resiliencia offline:** `assets/js/firebase-data.js` consulta Firestore vía REST API v1 y rehidrata `PROFILE_DATA` preservando el estado interactivo activo; si el cliente está sin red o en `file://`, conserva el respaldo local `assets/js/data.js` sin degradación.
+  - **Despliegue limpio:** `firebase.json` excluye `.git`, `.agents`, `.firebase`, `docs`, `specs`, `tests`, `scripts`, `*.md` y `*.txt` para servir únicamente `index.html` y `assets/**`.
 
 ---
 
 ## 3. Historial de cambios
 
 Añadir una entrada nueva arriba del todo por cada tarea terminada.
+
+### 2026-12-10 — Implementación Spec 007: Migración de Datos y App a Firebase (Cloud Firestore + Firebase Hosting)
+- Planificada y ejecutada bajo metodología **SDD** en `specs/007-migracion-firebase/` (`spec.md`, `plan.md`, `tasks.md`) manteniendo intacto el 100% del funcionamiento, diseño, pestañas, buscador, i18n, temas, modales e impresión PDF.
+- Creado proyecto Firebase **`cv-web-andres-aguiar`**, registrada su Web App (`1:177587000365:web:198fe9a0c23a1f7cbe54a4`) y aprovisionada la base de datos Cloud Firestore `(default)` en **`southamerica-west1`** (Santiago, Chile, edición `STANDARD`).
+- Generadas y desplegadas las reglas de seguridad [firestore.rules](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/firestore.rules) mediante el subagente `firestore-rules-author` (verificadas en vivo: `GET /cv_profile/main` → `200`, `LIST /cv_profile` → `403`, `PATCH /cv_profile/main` → `403`).
+- Creados [assets/js/firebase-config.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/firebase-config.js), [assets/js/firebase-data.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/firebase-data.js), [scripts/migrate-to-firestore.mjs](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/scripts/migrate-to-firestore.mjs), [tests/firebase-data.test.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/tests/firebase-data.test.js), [firebase.json](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/firebase.json), [.firebaserc](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/.firebaserc), [firestore.indexes.json](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/firestore.indexes.json) y [.gitignore](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/.gitignore).
+- Integración mínima en [index.html](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/index.html) y [assets/js/main.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/main.js) (`hydrateFromFirestore()`) con fallback transparente a `assets/js/data.js`.
+- Migrado `PROFILE_DATA` completo a `/cv_profile/main` (18 proyectos, 5 experiencias, 10 certificaciones) y desplegada la app en **Firebase Hosting**: `https://cv-web-andres-aguiar.web.app` (HTTP 200, solo 19 archivos públicos servidos).
+- Actualizado [AGENTS.md](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/AGENTS.md) y validada la suite completa con **29/29 tests en verde** (`node --test`).
 
 ### 2026-12-01 — Implementación Spec 006: Enlaces de Acceso en Vivo (Bóveda Digital, Halterofilia Pro y Contabilidad Personal)
 - Ejecutada bajo metodología **SDD** en `specs/006-enlaces-apps-en-vivo/` (`spec.md`, `plan.md`, `tasks.md`).

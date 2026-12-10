@@ -7,6 +7,7 @@ let currentFilter = 'all';
 let currentSearchQuery = '';
 let currentLanguage = 'es';
 let currentTargetRole = 'soporte';
+let hasCustomRoleSelection = false;
 let currentTab = 'hero';
 let lastSearchContext = {
   activo: false,
@@ -34,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupContactForm();
   setupCopyEmail();
   setupPrintIntegrity();
+  hydrateFromFirestore();
 
   // Inicializar íconos Lucide si están disponibles
   if (window.lucide) {
@@ -1052,6 +1054,65 @@ function setupPrintIntegrity() {
 }
 
 /* ==========================================================================
+   Hidratación desde Cloud Firestore con Fallback Local Automático (Spec 007)
+   ========================================================================== */
+async function hydrateFromFirestore() {
+  if (
+    typeof FirebaseDataModule === 'undefined' ||
+    typeof FIREBASE_CONFIG === 'undefined' ||
+    typeof PROFILE_DATA === 'undefined'
+  ) {
+    return;
+  }
+
+  const resultado = await FirebaseDataModule.cargarPerfilDesdeFirestore(
+    FIREBASE_CONFIG,
+    PROFILE_DATA
+  );
+
+  if (resultado.source !== 'firestore' || !resultado.data) {
+    return;
+  }
+
+  Object.assign(PROFILE_DATA, resultado.data);
+
+  renderProfile();
+  renderExecutivePitch();
+  renderBrandTechnologies();
+  renderProjectFilters();
+  if (currentSearchQuery && typeof rerunSearchCallback === 'function') {
+    rerunSearchCallback(currentSearchQuery);
+  } else {
+    renderProjects(currentFilter, '');
+    renderTechnicalSkills();
+    renderExperience();
+  }
+
+  if (currentLanguage !== 'es') {
+    setLanguage(currentLanguage, false);
+  }
+
+  if (
+    hasCustomRoleSelection &&
+    PROFILE_DATA.personal &&
+    PROFILE_DATA.personal.targetProfiles &&
+    PROFILE_DATA.personal.targetProfiles[currentTargetRole]
+  ) {
+    const profile = PROFILE_DATA.personal.targetProfiles[currentTargetRole];
+    const headlineEl = document.getElementById('hero-headline');
+    const summaryEl = document.getElementById('hero-summary');
+    if (headlineEl) headlineEl.textContent = profile.headline;
+    if (summaryEl) summaryEl.textContent = profile.summary;
+  }
+
+  applyTabVisibility();
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+/* ==========================================================================
    Modales Nativos (<dialog closedby="any">) con fallback moderno
    ========================================================================== */
 function setupModals() {
@@ -1117,6 +1178,7 @@ window.setTargetRole = function(roleId) {
   const profile = PROFILE_DATA.personal.targetProfiles[roleId];
   if (!profile) return;
   currentTargetRole = roleId;
+  hasCustomRoleSelection = true;
 
   // Actualizar headline y summary en Hero
   const headlineEl = document.getElementById('hero-headline');

@@ -33,11 +33,15 @@ El sitio permite a reclutadores, líderes técnicos y clientes:
 - **Tailwind CSS via CDN:** Configurado directamente en el `<head>` de `index.html` con soporte de modo oscuro por clase (`darkMode: 'class'`).
 - **CSS personalizado:** `assets/css/custom.css` para variables de tema, efectos de glassmorphism, animaciones, modales nativos y reglas críticas de impresión (`@media print`).
 - **JavaScript Vanilla puro (sin compilación ni bundlers):**
-  - `assets/js/data.js`: Fuente única de la verdad (**Single Source of Truth**) que contiene el objeto global `PROFILE_DATA`.
+  - `assets/js/data.js`: Respaldo local / fuente offline de `PROFILE_DATA` y origen del seed hacia Cloud Firestore.
+  - `assets/js/firebase-config.js`: Configuración pública de la Firebase Web App (`cv-web-andres-aguiar`).
+  - `assets/js/firebase-data.js`: Cliente puro de lectura en Cloud Firestore (`/cv_profile/main` vía REST API v1) con validación estructural y fallback automático a `data.js` (`window.FirebaseDataModule`).
   - `assets/js/i18n.js`: Catálogo bilingüe (ES/EN) y funciones puras de internacionalización (`window.I18nModule`).
   - `assets/js/search.js`: Funciones puras de búsqueda, normalización diacrítica y resaltado (`window.SearchModule`).
   - `assets/js/tabs.js`: Funciones puras de navegación exclusiva por pestañas e inicio aislado (`window.TabsModule`).
-  - `assets/js/main.js`: Lógica de hidratación dinámica del DOM, gestión de tema, pestañas, filtros, modales y eventos interactivos.
+  - `assets/js/main.js`: Lógica de hidratación dinámica del DOM (local + Cloud Firestore), gestión de tema, pestañas, filtros, modales y eventos interactivos.
+- **Firebase (Cloud Firestore + Hosting):**
+  - `firestore.rules`, `firestore.indexes.json`, `firebase.json`, `.firebaserc` y `scripts/migrate-to-firestore.mjs`.
 - **Iconografía:** Lucide Icons cargado vía CDN (`window.lucide.createIcons()`).
 - **Compatibilidad directa:** Debe poder visualizarse abriendo `index.html` con doble clic (`file://`) o mediante un servidor estático ligero (`npx serve`, `python -m http.server`).
 
@@ -62,6 +66,7 @@ El sitio permite a reclutadores, líderes técnicos y clientes:
 5. **Validación de certificaciones:** Abrir la pestaña **Formación** (que agrupa Certificaciones, Educación y Aptitudes) y probar los enlaces para abrir certificados oficiales en PDF y páginas de validación.
 6. **Comprobación de impresión (PDF):** Desde cualquier pestaña (incluido Inicio), presionar `Ctrl + P` o el botón "Descargar CV" para verificar que el documento impreso incluye **todas las secciones del CV completas**.
 7. **Vista móvil y pruebas unitarias:** Probar en emulación móvil (375x667px o 390x844px) verificando el cierre automático del menú hamburguesa al cambiar de pestaña, y ejecutar `node --test` (100% verde).
+8. **Firebase Hosting & Cloud Firestore:** Tras cambios en `assets/js/data.js`, sincronizar Firestore con `node scripts/migrate-to-firestore.mjs`; para desplegar cambios en producción usar `npx -y firebase-tools@latest deploy --only firestore,hosting --project cv-web-andres-aguiar`.
 
 ---
 

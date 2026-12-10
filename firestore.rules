@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// =============================================================================
+// Cloud Firestore Security Rules — CV Web & Portfolio (cv-web-andres-aguiar)
+// =============================================================================
+//
+// Assumed Data Model
+// ------------------
+// Collection: cv_profile
+// Document ID: main (singleton document)
+// Purpose: Publicly published resume and portfolio payload rendered by the web
+//          app via Cloud Firestore REST API v1 (single-document GET).
+//
+// Top-level fields (read-only for clients; written exclusively by privileged
+// administrative migration script with IAM / Admin SDK credentials):
+//   - personal: map (required) - Public profile header, title, summary, public
+//       business contact links, metrics, and adaptive targetProfiles
+//   - executivePitch: map (required) - 30-second executive pitch and pillars
+//   - brandTechnologies: list (required) - Featured technology badge objects
+//   - filterCategories: list (required) - Case-study filter categories
+//   - languages: list (required) - Spoken languages
+//   - aptitudes: list (required) - Core professional aptitudes
+//   - interests: list (required) - Professional interests
+//   - corePillars: list (required) - 4 core specialization pillars
+//   - projects: list (required) - STAR methodology case studies
+//   - technicalSkills: map (required) - Categorized technical skills
+//   - experience: list (required) - Chronological work history
+//   - educationAndCerts: map (required) - Academic degrees and certifications
+//   - updatedAt: timestamp | string (optional) - Migration metadata timestamp
+//
+// Security Invariants
+// -------------------
+// 1. Default Deny: All paths not explicitly matched below are strictly denied
+//    for both reads and writes (`allow read, write: if false;`).
+// 2. Public Single-Document Read Only: Unauthenticated `get` is permitted ONLY
+//    on `/cv_profile/main`. Collection `list` on `/cv_profile` is explicitly
+//    denied to prevent document enumeration.
+// 3. Zero Client Writes: All `create`, `update`, and `delete` operations from
+//    client SDKs or unauthenticated/Firebase Auth REST calls are denied.
+//    Updates must be performed exclusively via privileged administrative
+//    tooling (IAM OAuth / Firebase Admin SDK, which bypasses client rules).
+// 4. No Private Data / Mixed Content: `/cv_profile/main` must ONLY store
+//    intentionally public resume content. Never store private user data,
+//    credentials, tokens, or third-party PII in this document.
+// 5. Subcollection Isolation: Subcollections under `/cv_profile/main/**` do
+//    not inherit read access and fall through to the global default-deny rule.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public singleton portfolio document: allow single-document GET only.
+    match /cv_profile/main {
+      allow get: if true;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Explicitly block listing or reading any other document in `cv_profile`.
+    match /cv_profile/{docId} {
+      allow read, write: if false;
+    }
+
+    // Strict global default deny for all other collections, documents, and
+    // subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

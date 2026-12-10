@@ -22,7 +22,7 @@ Toda la información del profesional está almacenada en **Cloud Firestore** (`c
 | :--- | :--- | :--- |
 | `personal` | Objeto | Nombre ("Andrés Aguiar Mármol"), títulos ("Licenciado en Informática"), resumen, ubicación, disponibilidad, email, teléfono, links, métricas de impacto y sub-objeto `targetProfiles` con los 3 perfiles objetivos adaptativos de la skill `cv-andres-aguiar` (`soporte`, `gerencia`, `developer`). |
 | `executivePitch` | Objeto | Resumen ejecutivo en 30 segundos con 3 pilares estratégicos (13 años en Jefatura de Soporte ALCASA, 40 años operaciones y gobernanza TI / 10 años comercial, 1° lugar UCLA y software moderno en producción activa). |
-| `brandTechnologies` | Array de objetos | Tecnologías destacadas con paleta cromática de marca, íconos y categorías (Soporte & ITIL, Web Crypto AES-256, ERP Textil, Redes, Python 3.13, Cloud APIs, SQL Server, JS, etc.). |
+| `brandTechnologies` | Array de objetos | Tecnologías destacadas con paleta cromática de marca, íconos y categorías (Soporte & ITIL, Firebase Firestore/Auth/Hosting, Google Cloud & Cloud Run, Web Crypto AES-256, ERP Textil, Redes, Python 3.13, SQL Server, JS, etc.). |
 | `corePillars` | Array de objetos | Los 4 pilares de especialización con ícono, título y descripción (Jefatura de Soporte, Gobernanza TI & ERP, Desarrollo Web Crypto & Cloud, Software Deportivo). |
 | `technicalSkills` | Objeto de arrays | Habilidades agrupadas en categorías de alta fidelidad técnica (Liderazgo & Soporte ITIL/SLAs, Ciberseguridad & Web Crypto, ERPs & Gestión Comercial, Software Deportivo & Biomecánica, Infraestructura & Redes, Programación Cloud & Core). |
 | `projects` | Array de objetos | 18 casos de estudio en formato STAR con categorías de filtro (`gestion`, `sports`, `web`, `leadership`, `dev`), badges visuales, impacto medible, soporte opcional de `liveUrl`, resumen y modal detallado. |
@@ -59,6 +59,14 @@ Decisiones ya tomadas que deben respetarse salvo indicación explícita del usua
 ## 3. Historial de cambios
 
 Añadir una entrada nueva arriba del todo por cada tarea terminada.
+
+### 2026-12-10 — Implementación Spec 008: Regeneración del CV con Evoluciones Recientes de Apps y Enlaces Firebase
+- Ejecutada bajo metodología **SDD** en `specs/008-regeneracion-cv-firebase-links/` (`spec.md`, `plan.md`, `tasks.md`), conservando los **18 proyectos actuales** sin agregar proyectos fuera del alcance.
+- Regenerados [assets/js/data.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/data.js), [assets/js/i18n.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/assets/js/i18n.js) (paridad estricta ES/EN), [index.html](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/index.html) (chip rápido `Firebase`), [.agents/skills/sdd/SKILL.md](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/.agents/skills/sdd/SKILL.md) y [tests/search.test.js](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/CV%20Web/tests/search.test.js) con las evoluciones reales verificadas:
+  - **Firebase Hosting (HTTP 200):** **Curriculum Vitae Web** (`https://cv-web-andres-aguiar.web.app/`) y **Halterofilia Pro Cloud V3.26.10** (`https://halterofilia-pro-cloud.web.app/`, migrado desde GitHub Pages hacia Firebase Hosting).
+  - **Apps conectadas a Firebase Cloud Firestore / Google Cloud Run (HTTP 200 en GitHub Pages):** **Ventas NovaPrint** (`https://andresaguiarmarmol.github.io/ventas-novaprint/`, Firestore 10 colecciones + Plan Contable + MercadoPago), **Landing Page NovaPrint** (`https://andresaguiarmarmol.github.io/landing-page-novaprint/`, Firestore `onSnapshot` + Auth + AST/RC4), **Contabilidad Personal** (`https://andresaguiarmarmol.github.io/contabilidad-personal/`, Firestore/Auth multi-usuario UID + Face ID/WebAuthn + BTC 8 decimales + 344 tests TDD; retiradas menciones obsoletas a Supabase), **Bóveda Digital** (`https://andresaguiarmarmol.github.io/boveda-digital/`, Cloud Run bidireccional PC↔Celular + OTP + tombstones) y **Momentos Cookie** (`https://andresaguiarmarmol.github.io/momentos-cookie/`).
+- Sincronizado el nuevo `PROFILE_DATA` a Cloud Firestore (`/cv_profile/main`) mediante `node scripts/migrate-to-firestore.mjs` y redesplegado Firebase Hosting (`https://cv-web-andres-aguiar.web.app`).
+- Suite completa pasando al 100% (**29/29 tests en verde** con `node --test`).
 
 ### 2026-12-10 — Implementación Spec 007: Migración de Datos y App a Firebase (Cloud Firestore + Firebase Hosting)
 - Planificada y ejecutada bajo metodología **SDD** en `specs/007-migracion-firebase/` (`spec.md`, `plan.md`, `tasks.md`) manteniendo intacto el 100% del funcionamiento, diseño, pestañas, buscador, i18n, temas, modales e impresión PDF.

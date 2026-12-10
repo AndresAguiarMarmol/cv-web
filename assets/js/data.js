@@ -8,7 +8,7 @@ const PROFILE_DATA = {
     name: "Andrés Aguiar Mármol",
     title: "Licenciado en Informática | Analista de Sistemas TI",
     subtitle: "Jefatura de Soporte Técnico • Gerencia de TI & Infraestructura • Desarrollador / Analista Senior",
-    summary: "Licenciado en Informática (UCLA, 1° de su Promoción, Promedio: 3.66/4.00) con más de 40 años de sólida trayectoria combinando 13 años como Jefe de División de Soporte Técnico en CVG ALCASA (Ficha: 10.752), 10 años en dirección de operaciones de TI comercial y desarrollo contemporáneo de software empresarial y aplicaciones web offline-first (Ventas NovaPrint ERP, Bóveda Digital Zero-Knowledge, Contabilidad Personal PWA, Aprendiendo a Leer, Curriculum Vitae Web SDD, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie, SAINT ERP multimoneda en Python/SQL y Cloud APIs).",
+    summary: "Licenciado en Informática (UCLA, 1° de su Promoción, Promedio: 3.66/4.00) con más de 40 años de sólida trayectoria combinando 13 años como Jefe de División de Soporte Técnico en CVG ALCASA (Ficha: 10.752), 10 años en dirección de operaciones de TI comercial y desarrollo contemporáneo de software empresarial, PWAs y soluciones en la nube sobre Firebase (Cloud Firestore, Auth y Hosting) y Google Cloud Run (Ventas NovaPrint ERP, Landing Page NovaPrint, Bóveda Digital Zero-Knowledge, Contabilidad Personal PWA, Halterofilia Pro Cloud, Curriculum Vitae Web SDD, Aprendiendo a Leer, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie y SAINT ERP multimoneda en Python/SQL).",
     location: "Santiago, Chile",
     status: "Disponible para Jefatura de Soporte, Gerencia TI & Consultoría",
     email: "andres.aguiar.marmol@gmail.com",
@@ -55,12 +55,12 @@ const PROFILE_DATA = {
         roleName: "Desarrollador / Analista Senior (Prioridad 3)",
         shortTitle: "Analista de Sistemas / Desarrollador Senior",
         badge: "Enfoque: Ingeniería de Software",
-        headline: "Sólida formación formal en Ciencias de la Computación y desarrollo activo en PWAs, Python, Web Crypto y Cloud.",
-        summary: "Licenciado en Informática (UCLA, 1° de su Promoción). Capacidad demostrada para analizar y programar soluciones de software completas y vigentes: Bóveda Digital (Zero-Knowledge AES-256-GCM), Contabilidad Personal (PWA de finanzas y patrimonio neto), Aprendiendo a Leer (EdTech táctil interactiva), Curriculum Vitae Web (arquitectura SDD bilingüe), ERP Ventas NovaPrint, Gimnasio Pro, Dojo de Karate La Reina, Momentos Cookie, módulos multimoneda en Python/SQL y Google Cloud APIs.",
+        headline: "Sólida formación formal en Ciencias de la Computación y desarrollo activo en Firebase, Cloud Run, PWAs, Python y Web Crypto.",
+        summary: "Licenciado en Informática (UCLA, 1° de su Promoción). Capacidad demostrada para analizar, arquitectar y desplegar soluciones web completas en producción sobre Firebase (Cloud Firestore, Auth, Security Rules y Hosting) y Google Cloud Run: Ventas NovaPrint ERP, Landing Page NovaPrint (onSnapshot), Bóveda Digital (Zero-Knowledge AES-256-GCM + Cloud Run), Contabilidad Personal (Firestore multi-usuario, Face ID/WebAuthn y BTC 8 dec.), Halterofilia Pro Cloud, Curriculum Vitae Web SDD, Aprendiendo a Leer, Gimnasio Pro, Dojo de Karate La Reina, Momentos Cookie y módulos multimoneda en Python/SQL.",
         highlightPillars: [
           "Licenciado en Informática UCLA (1° Lugar de la Promoción, Promedio: 3.66/4.00).",
-          "Desarrollo contemporáneo con Web Crypto API (AES-256), IndexedDB, LocalStorage resiliente, Python 3.13 y Cloud APIs.",
-          "Sistemas completos en producción: Ventas NovaPrint, Bóveda Digital, Contabilidad Personal, Aprendiendo a Leer, CV Web, Gimnasio Pro, Dojo Karate La Reina y SAINT ERP multimoneda."
+          "Arquitecturas cloud modernas: Firebase (Cloud Firestore, Auth, Security Rules, Hosting), Google Cloud Run, Web Crypto API (AES-256), WebAuthn/Face ID, IndexedDB y Python 3.13.",
+          "Sistemas completos en producción con pruebas automatizadas: Ventas NovaPrint, Landing Page NovaPrint, Bóveda Digital, Contabilidad Personal, Halterofilia Pro Cloud, CV Web SDD, Momentos Cookie y SAINT ERP."
         ]
       }
     }
@@ -90,8 +90,8 @@ const PROFILE_DATA = {
         id: "software-engineering",
         badge: "Ingeniería & Producción",
         icon: "award",
-        title: "1° en Promoción UCLA & Sistemas en Producción Activa",
-        description: "Licenciado en Informática graduado con Honores (Promedio 3.66/4.00, 1° Lugar). Soluciones creadas y operando activamente hoy: ERP Ventas NovaPrint con IVA 19%, Bóveda Digital (AES-256-GCM), Contabilidad Personal (PWA), Aprendiendo a Leer con racha 🔥, Portfolio Web SDD accesible, Gimnasio Pro, Dojo de Karate La Reina, Momentos Cookie, módulo multimoneda SAINT ERP en Python/SQL y Google Drive API v3."
+        title: "1° en Promoción UCLA & Sistemas en Producción Activa (Firebase / Cloud)",
+        description: "Licenciado en Informática graduado con Honores (Promedio 3.66/4.00, 1° Lugar). Soluciones operando hoy en producción sobre Firebase (Cloud Firestore, Auth y Hosting) y Google Cloud Run: ERP Ventas NovaPrint, Landing Page NovaPrint, Bóveda Digital (AES-256-GCM), Contabilidad Personal (multi-usuario, Face ID y BTC 8 dec.), Halterofilia Pro Cloud, CV Web SDD, Momentos Cookie, Aprendiendo a Leer, Gimnasio Pro, Dojo de Karate La Reina y SAINT ERP en Python/SQL."
       }
     ]
   },
@@ -103,7 +103,8 @@ const PROFILE_DATA = {
     { name: "Python 3.13", category: "Backend, Scripts & APIs", color: "#387EB8", bg: "rgba(56, 126, 184, 0.12)", icon: "code-2" },
     { name: "Web Crypto API (AES-256)", category: "Ciberseguridad Zero-Knowledge", color: "#6366F1", bg: "rgba(99, 102, 241, 0.14)", icon: "shield-check" },
     { name: "ERP Textil & Bodega", category: "Gestión Comercial & IVA 19%", color: "#EC4899", bg: "rgba(236, 72, 153, 0.14)", icon: "layers" },
-    { name: "Google Cloud & APIs", category: "OAuth 2.0 & Drive v3", color: "#4285F4", bg: "rgba(66, 133, 244, 0.14)", icon: "cloud" },
+    { name: "Firebase (Firestore & Hosting)", category: "Base de Datos Cloud, Auth & Rules", color: "#F59E0B", bg: "rgba(245, 158, 11, 0.14)", icon: "flame" },
+    { name: "Google Cloud & Cloud Run", category: "OAuth 2.0, Drive v3 & APIs", color: "#4285F4", bg: "rgba(66, 133, 244, 0.14)", icon: "cloud" },
     { name: "SQL Server", category: "Bases de Datos Relacionales", color: "#CC292B", bg: "rgba(204, 41, 43, 0.12)", icon: "database" },
     { name: "JavaScript (ES6+) & PWAs", category: "Frontend & Offline-First", color: "#EAB308", bg: "rgba(234, 179, 8, 0.15)", icon: "file-code" },
     { name: "HTML5 & CSS3 Moderno", category: "Estándares Web", color: "#E44D26", bg: "rgba(228, 77, 38, 0.12)", icon: "layout" },
@@ -159,8 +160,8 @@ const PROFILE_DATA = {
     {
       id: "cloud-software-dev",
       icon: "code",
-      title: "Desarrollo de Software, Web Crypto & Cloud APIs",
-      description: "Programación en Python 3.13 y JavaScript moderno; arquitectura de ciberseguridad Zero-Knowledge (Bóveda Digital con AES-256-GCM y PBKDF2); soluciones interactivas EdTech (Aprendiendo a Leer) y Portfolio SDD accesible WCAG AA; integración de servicios en la nube (Google Cloud Console, OAuth 2.0, Google Drive API v3 y motores OCR); desarrollo de PWAs offline."
+      title: "Desarrollo de Software, Firebase, Web Crypto & Cloud",
+      description: "Programación en Python 3.13 y JavaScript moderno; ecosistemas Firebase (Cloud Firestore, Security Rules, Firebase Auth y Firebase Hosting) y Google Cloud Run; ciberseguridad Zero-Knowledge (Bóveda Digital con AES-256-GCM, PBKDF2 y ofuscación AST/RC4); soluciones EdTech (Aprendiendo a Leer), Portfolio SDD accesible WCAG AA y PWAs offline-first con pruebas automatizadas."
     },
     {
       id: "sports-software",
@@ -175,79 +176,80 @@ const PROFILE_DATA = {
     {
       id: "proj-novaprint-erp",
       filterCategory: "gestion",
-      title: "Ventas NovaPrint: ERP Textil, Cotizador Inteligente & Control de Producción",
-      category: "ERP Textil & Producción",
-      tag: "Flujo Integral de Taller",
-      visualBadge: "Cotizador DTF/Sublimación ➔ IVA 19% Chile ➔ Enlace Prenda/Talla ➔ Ticket Térmico",
-      impact: "Control completo del ciclo textil: Cotización con escala de volumen, inventario, compras a proveedores y taller",
-      summary: "Sistema ERP textil y cotizador técnico diseñado para talleres de estampados y confección, que valida compatibilidad de telas/técnicas (DTF, Serigrafía, Sublimación, Vinilo), calcula IVA chileno (19% D.L. 825) y delivery, enlaza pedidos con compras de bodega y emite tickets térmicos de producción.",
-      problem: "Pérdidas económicas por estampados defectuosos (sublimación sobre algodón o prendas oscuras), cotizaciones lentas de tirajes con recargos por talla especial, descontrol de existencias y falta de enlace entre pedidos de clientes y compras a proveedores textiles.",
-      action: "Desarrollé una suite ERP integral con cotizador automatizado que valida la compatibilidad técnica de estampados; programé la escala automática de descuentos por volumen (hasta 20%); calculé el IVA 19% chileno y costos de delivery; diseñé el módulo de enlace Prenda-Color-Talla con auto-creación en inventario para compras de faltantes; e implementé tickets de producción para impresoras térmicas con reglas @media print.",
-      techStack: ["JavaScript Vanilla Modular", "ERP Textil & Bodega", "Legislación IVA Chile (D.L. 825)", "Cotizador Técnico DTF/Sublimación", "Impresión Tickets Térmicos", "PWA Offline"],
+      title: "Ventas NovaPrint: ERP Textil, Contabilidad & Sincronización Firebase Firestore",
+      category: "ERP Textil & Cloud Firestore",
+      tag: "Firebase Firestore & PWA",
+      liveUrl: "https://andresaguiarmarmol.github.io/ventas-novaprint/",
+      visualBadge: "Cotizador DTF/Sublimación ➔ IVA 19% ➔ Plan Contable ➔ Firebase Firestore (10 Colecciones)",
+      impact: "Control integral de taller textil con Plan de Cuentas, escala editable de descuentos y persistencia en Firebase Cloud Firestore",
+      summary: "Suite ERP textil y cotizador técnico para talleres de estampados y confección, integrada con Firebase Cloud Firestore (proyecto administracion-novaprint, 10 colecciones con reglas de validación), Plan de Cuentas contable y traspasos, escala editable de descuentos por volumen, cálculo de IVA chileno (19% D.L. 825), enlace Prenda-Color-Talla, comprobantes con reserva MercadoPago y paginación continua de impresión.",
+      problem: "Pérdidas económicas por estampados defectuosos, cotizaciones lentas con descuentos manuales, descontrol de bodega/contabilidad y necesidad de sincronización confiable entre equipos con impresión multipágina y Service Worker resiliente.",
+      action: "Desarrollé una suite ERP modular con cotizador de compatibilidad técnica, escala editable de descuentos por volumen y módulo contable completo (cuentas protegidas y transferencias); integré Cloud Firestore con reglas CEL validadoras (`firestore.rules` Spec 054) en 10 colecciones; diseñé impresión continua con repetición de cabeceras y pie MercadoPago; y configuré Service Worker v3 Network-First excluyendo tráfico Firestore.",
+      techStack: ["Firebase Cloud Firestore", "Firestore Security Rules", "JavaScript Vanilla Modular", "ERP Textil & Plan Contable", "Legislación IVA Chile (D.L. 825)", "PWA Service Worker v3", "Impresión Multipágina"],
       results: [
-        "Eliminación total de mermas por incompatibilidad técnica entre telas y métodos de estampado.",
-        "Sincronización automatizada entre pedidos de clientes, detección de faltantes en bodega y compras a proveedores.",
-        "Emisión de tickets térmicos listos para operarios de taller y comprobantes de venta detallados para clientes."
+        "Eliminación de mermas por incompatibilidad técnica y control contable/inventario en tiempo real sobre Cloud Firestore.",
+        "Seguridad endurecida mediante reglas CEL con validadores por colección y protección de cuentas del sistema.",
+        "Comprobantes de taller y WhatsApp enriquecidos con reserva MercadoPago, orden natural por código y paginación limpia."
       ]
     },
     // 2. Landing Page NovaPrint
     {
       id: "proj-landing-novaprint",
       filterCategory: "web",
-      title: "Landing Page NovaPrint: Sitio Comercial Mobile-First, Galería Lightbox & Panel Admin SHA-256",
-      category: "Web Comercial & Conversión",
-      tag: "En Producción (GitHub Pages)",
+      title: "Landing Page NovaPrint: Sitio Comercial Tiempo Real con Firebase Firestore & Auth",
+      category: "Web Comercial & Firebase",
+      tag: "Firestore Tiempo Real & Auth",
       liveUrl: "https://andresaguiarmarmol.github.io/landing-page-novaprint/",
-      visualBadge: "Catálogo Textil ➔ Galería Lightbox ➔ Cotizador WhatsApp ➔ Admin SHA-256",
-      impact: "Presencia digital de alta conversión desplegada en GitHub Pages con administración autónoma de textos y fotos",
-      summary: "Landing page comercial rápida y 100% responsiva (Mobile-First) para NovaPrint SpA en Santiago de Chile, especializada en estampado DTF y vinilo textil. Incluye catálogo de 6 líneas de prendas, planes de precios, galería filtrable con visor Lightbox, acordeón FAQ, cotizador rápido conectado a WhatsApp y panel de administración local protegido con hash SHA-256.",
-      problem: "El taller requería una vidriera digital profesional para captar clientes corporativos y minoristas en Santiago, facilitar cotizaciones rápidas por WhatsApp y permitir al propietario actualizar fotografías, precios y textos promocionales sin depender de un servidor backend ni de terceros.",
-      action: "Diseñé una arquitectura autocontenida en HTML5, CSS3 y JavaScript Vanilla desplegada en GitHub Pages; implementé una galería interactiva con filtros por categoría y visor modal Lightbox navegable por teclado; integré un cotizador dinámico que genera mensajes codificados para WhatsApp; y construí un panel administrativo oculto validado criptográficamente con SHA-256 y respaldo exportable en JSON.",
-      techStack: ["HTML5 Semántico", "CSS3 Mobile-First", "JavaScript ES6+ Vanilla", "Lightbox Modal", "Cotizador WhatsApp", "SHA-256 Admin Panel", "GitHub Pages"],
+      visualBadge: "Catálogo & Lightbox ➔ Cotizador WhatsApp ➔ Firebase Auth/Firestore (onSnapshot) ➔ Ofuscación AST",
+      impact: "Sitio comercial de alta conversión sincronizado en tiempo real entre PC y móviles vía Cloud Firestore y Firebase Auth",
+      summary: "Landing page comercial Mobile-First para NovaPrint SpA (Santiago de Chile) respaldada por Firebase Cloud Firestore y Firebase Auth (proyecto novaprint-chile-web, región southamerica-west1). Sincroniza textos, precios y galería Lightbox en tiempo real con `onSnapshot`, almacena cotizaciones entrantes en la colección `quotes`, comprime fotos vía `<canvas>` y cuenta con pipeline de ofuscación AST/RC4 y control anti-caché para WhatsApp WebView.",
+      problem: "El taller requería actualizar instantáneamente fotos, precios y promociones desde cualquier dispositivo sin depender de republicar código, resguardar cotizaciones en la nube y proteger el acceso administrativo sin credenciales en texto plano.",
+      action: "Migré la configuración (`site_config/main`), galería (`gallery_items`) y cotizaciones (`quotes`) a Cloud Firestore (`southamerica-west1`) con reglas bloqueadas por UID en Firebase Auth; implementé listeners `onSnapshot` con respaldo offline en `localStorage`; integré compresión de imágenes en `<canvas>`, gestión de cotizaciones en panel admin, control de caché para WhatsApp WebView y compilación con ofuscación AST/RC4.",
+      techStack: ["Firebase Cloud Firestore", "Firebase Auth", "SDK Modular v11 (onSnapshot)", "Ofuscación AST / RC4", "HTML5 & CSS3 Mobile-First", "Lightbox Modal", "Cotizador WhatsApp"],
       results: [
-        "Sitio web oficial activo y accesible públicamente en GitHub Pages sin costos de infraestructura.",
-        "Conversión directa de consultas desde catálogo y formulario hacia WhatsApp con datos prellenados.",
-        "Autonomía total del cliente para editar textos, precios y galería con respaldo/restauración en JSON."
+        "Actualización instantánea de contenidos, precios y galería en PC, móviles y WhatsApp WebView mediante `onSnapshot`.",
+        "Registro privado en Cloud Firestore de cada cotización generada desde el formulario hacia WhatsApp.",
+        "Eliminación de contraseñas en texto plano mediante Firebase Auth y protección anti-tamper en producción."
       ]
     },
     // 3. Bóveda Digital
     {
       id: "proj-boveda-digital",
       filterCategory: "web",
-      title: "Bóveda Digital: Wallet Segura de Documentos con Cifrado AES-256-GCM",
-      category: "Ciberseguridad & PWA",
-      tag: "Arquitectura Zero-Knowledge",
+      title: "Bóveda Digital: Wallet Zero-Knowledge AES-256-GCM con Sync Bidireccional Cloud Run",
+      category: "Ciberseguridad & Cloud Run",
+      tag: "Zero-Knowledge & Cloud Sync",
       liveUrl: "https://andresaguiarmarmol.github.io/boveda-digital/",
-      visualBadge: "PIN Maestro ➔ PBKDF2 (100k) ➔ AES-GCM 256-bit ➔ IndexedDB Offline",
-      impact: "Almacenamiento seguro 100% offline con estándar criptográfico militar y cero exposición de datos",
-      summary: "Aplicación web securizada diseñada para almacenar, organizar y consultar documentos sensibles (cédulas, pasaportes, licencias, tarjetas y pólizas) con acceso offline, derivación de claves PBKDF2 y cifrado simétrico AES-256-GCM en el cliente.",
-      problem: "Los usuarios requieren portar documentos personales y de identidad en sus dispositivos sin depender de conectividad constante y con la certeza absoluta de que ningún servidor o tercero pueda acceder a los datos sin su PIN maestro.",
-      action: "Implementé una arquitectura Zero-Knowledge utilizando la Web Crypto API nativa; diseñé la derivación de clave criptográfica con PBKDF2 (100.000 iteraciones, HMAC-SHA256) a partir del PIN maestro; estructuré la persistencia local en IndexedDB; y construí módulos de escáner simulado con OCR, copia veloz de credenciales y enlaces temporales efímeros.",
-      techStack: ["Web Crypto API", "AES-256-GCM", "PBKDF2 (HMAC-SHA256)", "IndexedDB", "JavaScript ES6+", "Arquitectura Zero-Knowledge", "PWA Offline"],
+      visualBadge: "PIN Maestro ➔ PBKDF2 (100k) ➔ AES-256-GCM ➔ IndexedDB ⇄ Google Cloud Run",
+      impact: "Cifrado local grado militar con replicación bidireccional PC ↔ Celular en Google Cloud Run y cero exposición de claves",
+      summary: "Aplicación web securizada (PWA) para custodiar documentos sensibles con cifrado simétrico AES-256-GCM y derivación PBKDF2 en el cliente, persistencia en IndexedDB y replicación cifrada bidireccional en tiempo real entre PC y celular mediante backend propio en Google Cloud Run, verificación OTP por correo, compresión de fotos móviles y tombstones anti-resurrección.",
+      problem: "Los usuarios necesitan portar documentos críticos de identidad en PC y teléfono con sincronización confiable, sin que ningún servidor acceda al contenido descifrado y evitando duplicados o resurrección de expedientes eliminados.",
+      action: "Implementé arquitectura Zero-Knowledge con Web Crypto API (AES-256-GCM + PBKDF2 100k iteraciones); desplegué un backend centralizado en Google Cloud Run con sincronización en lote, renovación automática de tokens JWT y tombstones explícitos de borrado; programé compresión de fotos de cámara móvil (<600 KB antes de cifrar), verificación OTP por email, gavetas personalizadas y licenciamiento offline SHA-256.",
+      techStack: ["Web Crypto API (AES-256-GCM)", "PBKDF2 (HMAC-SHA256)", "Google Cloud Run", "IndexedDB", "JWT & Verificación OTP", "PWA Service Worker", "Arquitectura Zero-Knowledge"],
       results: [
-        "Cifrado local de extremo a extremo sin transmisión de claves maestras ni documentos descifrados.",
-        "Acceso inmediato 100% offline a documentos estructurados con soporte de categorías y alertas de vencimiento.",
-        "Arquitectura compatible con autenticación JWT y control de planes de suscripción (Básico y PRO)."
+        "Cifrado extremo a extremo en el cliente con sincronización automática cada 25s entre PC y celular sobre Cloud Run.",
+        "Paridad estricta de documentos entre dispositivos con deduplicación canónica y bajas definitivas sin resurrección.",
+        "Reducción de payloads fotográficos móviles de >20 MB a ~300-600 KB eliminando timeouts en redes celulares."
       ]
     },
-    // 3. Contabilidad Personal (Nuevo)
+    // 4. Contabilidad Personal
     {
       id: "proj-contabilidad-personal",
       filterCategory: "gestion",
-      title: "Contabilidad Personal: PWA de Finanzas Familiares, Presupuestos & Patrimonio Neto",
-      category: "PWA Finanzas & Gestión Patrimonial",
-      tag: "Offline-First & Supabase Sync",
+      title: "Contabilidad Personal: PWA Multi-Usuario con Firebase Firestore, Face ID & BTC (8 Dec.)",
+      category: "PWA Finanzas & Firebase",
+      tag: "Firebase Auth/Firestore & 344 Tests",
       liveUrl: "https://andresaguiarmarmol.github.io/contabilidad-personal/",
-      visualBadge: "Multicuenta ➔ Patrimonio Neto ➔ Semáforo Presupuestos (≤75%, >75%, >100%) ➔ Metas Ahorro",
-      impact: "Control del flujo de caja, monitoreo de patrimonio neto y cumplimiento de metas de ahorro 100% offline o en la nube",
-      summary: "Aplicación web progresiva (PWA) para la administración integral de finanzas personales y familiares sin costo de suscripción. Permite conciliar múltiples cuentas (efectivo, bancos, tarjetas de crédito, billeteras digitales), calcular el patrimonio neto en tiempo real, asignar presupuestos mensuales por categoría con semáforo de alerta temprana y definir metas de ahorro acumulativas con respaldo JSON/CSV y sincronización a PostgreSQL en Supabase.",
-      problem: "Descontrol financiero en economías familiares por dispersión de cuentas bancarias y deudas de crédito, desatención a los gastos hormiga y dependencia de aplicaciones comerciales con cobros mensuales recurrentes y riesgo de privacidad sobre datos sensibles.",
-      action: "Diseñé una PWA instalable con arquitectura offline-first; programé el cálculo dinámico de Patrimonio Neto (Activos - Pasivos); implementé la asignación de presupuestos mensuales con alertas visuales tricolor (Verde ≤ 75%, Amarillo > 75%, Rojo > 100% de sobregiro); construí el módulo de metas de ahorro con barras de progreso; y desarrollé un adaptador híbrido de persistencia con LocalStorage y sincronización opcional a Supabase PostgreSQL vía REST API.",
-      techStack: ["Progressive Web App (PWA)", "Service Worker & Manifest", "JavaScript Vanilla Modular", "Supabase (PostgreSQL)", "LocalStorage Resiliente", "Chart.js / Métricas Financieras", "Exportación JSON/CSV"],
+      visualBadge: "Plan Contable & Multimoneda (BTC 8 dec.) ➔ Face ID / Auth ➔ Cloud Firestore (LWW) ➔ 344 Tests",
+      impact: "Gestión patrimonial multi-usuario aislada por UID sobre Firebase Firestore/Auth con precisión satoshi (BTC) y 344 pruebas TDD",
+      summary: "PWA integral de finanzas personales y contabilidad patrimonial conectada a Firebase Cloud Firestore y Firebase Auth (proyecto mi-propia-contabilidad). Ofrece aislamiento estricto multi-usuario por UID, autenticación biométrica (Face ID / WebAuthn), Plan de Cuentas chileno, multimoneda con precisión de 8 decimales para BTC, presupuestos con semáforo tricolor, metas de ahorro, licenciamiento persistente en la nube y sincronización bidireccional Last-Write-Wins (LWW).",
+      problem: "Descontrol financiero por dispersión de cuentas bancarias, tarjetas y criptoactivos, riesgo de mezcla de datos en dispositivos compartidos y necesidad de sincronización multi-dispositivo confiable con operatividad offline.",
+      action: "Migré la capa en la nube exclusivamente a Firebase (Cloud Firestore + Auth); implementé particionamiento local y remoto por UID, login biométrico Face ID/WebAuthn y fusión bidireccional determinista (LWW) con tombstones; desarrollé soporte multimoneda con exactitud al satoshi (8 decimales para BTC), persistencia de licencia inmune a actualizaciones vía SHA-256/Firestore y una suite de 344 pruebas automatizadas TDD.",
+      techStack: ["Firebase Cloud Firestore", "Firebase Auth & Face ID (WebAuthn)", "PWA Offline-First", "Multimoneda & BTC (8 dec.)", "Sincronización LWW", "JavaScript Vanilla Modular", "344 Tests TDD (node --test)"],
       results: [
-        "Cálculo automatizado de patrimonio neto consolidado y tasa de ahorro mensual.",
-        "Semáforo de advertencia presupuestaria que previene el sobregiro en gastos cotidianos.",
-        "Operatividad 100% offline con opción de respaldo seguro en la nube sin costo recurrente."
+        "Aislamiento completo multi-usuario por UID y sincronización bidireccional PC ↔ Móvil sobre Cloud Firestore.",
+        "Exactitud matemática hasta 8 decimales en BTC, cálculo de patrimonio neto, presupuestos tricolor y adjuntos PDF.",
+        "Calidad verificada continuamente con 344 pruebas unitarias en verde y respaldo automático de licencia en la nube."
       ]
     },
     // 4. Aprendiendo a Leer (Nuevo)
@@ -269,23 +271,24 @@ const PROFILE_DATA = {
         "Carga instantánea sin conexión a internet ni requerimientos de instalación o registro previo."
       ]
     },
-    // 5. Curriculum Vitae Andrés Aguiar (Nuevo)
+    // 6. Curriculum Vitae Andrés Aguiar
     {
       id: "proj-cv-web-andres",
       filterCategory: "web",
-      title: "Curriculum Vitae & Portfolio Web — Andrés Aguiar Mármol",
-      category: "Ingeniería Web & Plataforma Profesional",
-      tag: "Arquitectura SDD & WCAG AA",
-      visualBadge: "Metodología SDD ➔ i18n Dual ES/EN ➔ Selector de Rol Adaptativo ➔ Exportador ATS JSON",
-      impact: "Plataforma digital interactiva de alto rendimiento con arquitectura limpia, accesibilidad universal y búsqueda instantánea",
-      summary: "Portfolio web profesional e interactivo desarrollado bajo metodología Spec-Driven Development (SDD), con soporte bilingüe estricto (ES/EN), búsqueda textual normalizada en tiempo real, selector adaptativo de enfoque profesional (Jefatura de Soporte, Gerencia TI, Desarrollador Senior) y exportador de esquema JSON para sistemas ATS.",
-      problem: "Los currículums estáticos en PDF no permiten explorar de forma ágil cuatro décadas de trayectoria profesional multidisciplinaria, carecen de búsqueda interactiva por palabras clave y no adaptan el contenido al rol específico buscado por cada reclutador.",
-      action: "Arquitecté una Single Page Application estricta en JavaScript Vanilla y Tailwind CSS; apliqué metodología SDD con especificaciones formales, planes técnicos y suite de tests unitarios nativos (node --test); implementé un motor de búsqueda con normalización diacrítica y resaltado regex; diseñé el selector de roles adaptativo con cambio dinámico de propuesta de valor; y desarrollé el módulo de internacionalización dual con sincronización automática de atributos HTML.",
-      techStack: ["JavaScript ES6+ Vanilla", "Tailwind CSS", "Metodología SDD", "Node.js Test Runner", "i18n Dual Engine", "Accesibilidad WCAG AA", "Lucide Icons"],
+      title: "Curriculum Vitae & Portfolio Web — Andrés Aguiar Mármol (Firebase Firestore & Hosting)",
+      category: "Ingeniería Web & Firebase",
+      tag: "Firebase Hosting & SDD",
+      liveUrl: "https://cv-web-andres-aguiar.web.app/",
+      visualBadge: "Cloud Firestore (/cv_profile/main) ➔ Firebase Hosting ➔ Navegación Pestañas SDD ➔ 29 Tests",
+      impact: "Plataforma profesional desplegada en Firebase Hosting con datos en Cloud Firestore, inicio aislado y 29 pruebas automatizadas",
+      summary: "Portfolio web profesional e interactivo desplegado en Firebase Hosting (cv-web-andres-aguiar.web.app) con persistencia de datos en Cloud Firestore (`/cv_profile/main`, región southamerica-west1) y fallback offline transparente. Desarrollado bajo metodología Spec-Driven Development (SDD) con navegación exclusiva por pestañas, soporte bilingüe estricto (ES/EN), búsqueda textual normalizada, selector adaptativo por rol y exportador JSON ATS.",
+      problem: "Los currículums estáticos no permiten explorar con agilidad cuatro décadas de trayectoria multidisciplinaria, actualizar datos centralizadamente en la nube ni adaptar la propuesta de valor al cargo objetivo de cada reclutador.",
+      action: "Migré el modelo de datos `PROFILE_DATA` a Cloud Firestore con reglas de seguridad estrictas (lectura puntual `get` en `/cv_profile/main` y bloqueo total de listados/escrituras), desplegué la aplicación en Firebase Hosting, implementé navegación exclusiva por pestañas con inicio aislado (`aria-current=\"page\"`), motor de búsqueda diacrítica, i18n dual ES/EN y suite nativa de 29 tests (`node --test`).",
+      techStack: ["Firebase Cloud Firestore", "Firebase Hosting", "Firestore Security Rules", "JavaScript ES6+ Vanilla", "Metodología SDD", "Node.js Test Runner (29 Tests)", "Accesibilidad WCAG AA"],
       results: [
-        "Tiempo de carga inferior a 1 segundo y rendimiento óptico evaluable en cualquier dispositivo.",
-        "14/14 pruebas unitarias pasando al 100% sin dependencias externas de empaquetado.",
-        "Exploración contextual rápida de +40 años de carrera y exportación limpia a PDF y JSON ATS."
+        "Aplicación en producción en Firebase Hosting hidratada desde Cloud Firestore con fallback local 100% resiliente.",
+        "29/29 pruebas unitarias pasando al 100% sin bundlers ni dependencias pesadas.",
+        "Navegación limpia por pestañas, búsqueda instantánea y exportación íntegra a PDF y JSON ATS."
       ]
     },
     // 6. Dojo Karate La Reina
@@ -326,13 +329,14 @@ const PROFILE_DATA = {
         "Protección de propiedad intelectual con período trial de 72 horas y activación criptográfica."
       ]
     },
-    // 8. Momentos Cookie
+    // 9. Momentos Cookie
     {
       id: "proj-momentos-cookie",
       filterCategory: "gestion",
       title: "Momentos Cookie: Gestión y Control de Pedidos de Taller de Repostería",
       category: "Gestión Comercial & PWA",
       tag: "Semáforo de Producción",
+      liveUrl: "https://andresaguiarmarmol.github.io/momentos-cookie/",
       visualBadge: "Combos & Kits Pintura ➔ Semáforo de Entregas (4 Niveles) ➔ WhatsApp 1-Click ➔ PWA",
       impact: "Planificación cronológica de producción de taller, cálculo de abonos/saldos y cero retrasos en entregas",
       summary: "PWA responsive para el control integral de pedidos, planificación cronológica de entregas y cálculo financiero de un taller de repostería artesanal personalizada (Momentos Cookie), con semáforo visual de cocina y enlace a WhatsApp.",
@@ -365,24 +369,24 @@ const PROFILE_DATA = {
         "Alianzas tecnológicas y sinergias operativas con empresas hermanas del conglomerado industrial CVG."
       ]
     },
-    // 10. Halterofilia Pro
+    // 11. Halterofilia Pro
     {
       id: "proj-halterofilia-pro",
       filterCategory: "sports",
-      title: "Halterofilia Pro: Aplicación de Gestión y Monitoreo para Atletas Olímpicos",
-      category: "Desarrollo Web & Deporte",
-      tag: "En Operación Activa",
-      liveUrl: "https://andresaguiarmarmol.github.io/halterofilia-app/",
-      visualBadge: "Atletas ➔ 1RM Dinámico ➔ Métricas Snatch & Clean & Jerk ➔ Offline Storage",
-      impact: "Seguimiento digitalizado de marcas y cargas de entrenamiento en tiempo real",
-      summary: "Aplicación web desarrollada con HTML, CSS y JavaScript moderno diseñada específicamente para que atletas de halterofilia gestionen y monitoreen de manera precisa su progreso en distintas disciplinas olímpicas, con persistencia local.",
-      problem: "Los atletas y entrenadores dependían de anotaciones físicas o planillas dispersas, lo cual ralentizaba calcular porcentajes de carga (1RM) y seguir la evolución de arrancada y dos tiempos.",
-      action: "Diseñé una interfaz ágil y responsiva que permite registrar marcas, calcular progresiones porcentuales y visualizar el rendimiento histórico de cada levantador desde cualquier dispositivo móvil o de escritorio.",
-      techStack: ["HTML5 Semántico", "CSS3 Moderno", "JavaScript (ES6+)", "Diseño Responsivo", "Métricas Deportivas", "localStorage"],
+      title: "Halterofilia Pro Cloud: Gestión y Cálculo Simétrico para Atletas Olímpicos (V3.26.10)",
+      category: "Desarrollo Web & Firebase Hosting",
+      tag: "Firebase Hosting & SHA-256",
+      liveUrl: "https://halterofilia-pro-cloud.web.app/",
+      visualBadge: "Cálculo Óptimo Discos (KG/LBS) ➔ 11 Disciplinas & PRs ➔ Safe-Area Móvil ➔ Firebase Hosting",
+      impact: "Aplicación deportiva en producción sobre Firebase Hosting con cálculo simétrico óptimo de barra, gestor de Boxes y blindaje AST/RC4",
+      summary: "Aplicación web V3.26.10 desplegada en Firebase Hosting (`halterofilia-pro-cloud.web.app`) diseñada para atletas y entrenadores de levantamiento olímpico. Calcula la combinación óptima de discos simétricos en KG/LBS (precisión ≥95%), gestiona inventario de pesas por Box, registra marcas personales (PRs) en 11 disciplinas, incorpora cabecera colapsable compatible con safe-area móvil y licenciamiento offline SHA-256 con código compilado y ofuscado.",
+      problem: "Los atletas y coaches requerían calcular instantáneamente el armado exacto de la barra según los discos disponibles en su box (KG o LBS), operar sin colisiones de interfaz en móviles iOS/Android con notch y proteger la propiedad intelectual del software.",
+      action: "Desarrollé el algoritmo de cálculo simétrico priorizando el menor número de discos en barra y conversión en caliente KG/LBS; implementé gestor completo de Boxes, historial de PRs en 11 disciplinas, cabecera con `env(safe-area-inset-top)` y menú contextual colapsable; apliqué licenciamiento offline SHA-256 con 7 días de trial, ofuscación AST/RC4 y despliegue en Firebase Hosting.",
+      techStack: ["Firebase Hosting", "JavaScript (ES6+) Ofuscado AST/RC4", "Cálculo Simétrico KG/LBS", "Safe-Area Móvil iOS/Android", "Licenciamiento SHA-256", "Pruebas Automatizadas (node --test)"],
       results: [
-        "Digitalización total del registro de entrenamientos y marcas personales.",
-        "Cálculo automático e instantáneo de tablas de porcentajes de carga para atletas.",
-        "Interfaz optimizada para su uso cómodo y veloz en el gimnasio desde teléfonos móviles."
+        "Aplicación activa en Firebase Hosting (`halterofilia-pro-cloud.web.app`) con 100% de pruebas en verde.",
+        "Armado óptimo de barra olímpica en segundos adaptado al inventario real de discos de cada gimnasio/box.",
+        "Experiencia móvil ergonómica sin colisiones con notch/isla dinámica y licenciamiento offline seguro."
       ]
     },
     // 11. SAINT ERP Python / SQL
@@ -533,15 +537,15 @@ const PROFILE_DATA = {
     ],
     "Ciberseguridad, Web Crypto & Almacenamiento Offline": [
       "Cifrado Simétrico AES-256-GCM con Web Crypto API nativa en el cliente (Bóveda Digital)",
-      "Derivación Criptográfica de Claves con PBKDF2 (100.000 iteraciones, HMAC-SHA256)",
-      "Arquitecturas Zero-Knowledge y Validación de Licencias Offline con SHA-256 (Gimnasio Pro)",
-      "Persistencia Estructurada en IndexedDB y LocalStorage con Mecanismos de Migración Segura",
-      "Generación de Enlaces Efímeros Seguros con Caducidad Temporal"
+      "Derivación Criptográfica de Claves con PBKDF2 (100.000 iteraciones, HMAC-SHA256) y Verificación OTP",
+      "Autenticación Biométrica (Face ID / WebAuthn), Firebase Auth y Aislamiento Multi-Usuario por UID",
+      "Arquitecturas Zero-Knowledge, Reglas de Seguridad CEL (`firestore.rules`) y Licenciamiento Offline SHA-256",
+      "Ofuscación AST/RC4 Anti-Tamper, Persistencia en IndexedDB y Sincronización Bidireccional con Tombstones"
     ],
     "Sistemas de Gestión Comercial, ERP, Finanzas & Tesorería": [
-      "Finanzas Personales & Gestión Patrimonial: Cuentas multiactivo, cálculo de patrimonio neto, semáforo presupuestario mensual y metas de ahorro (Contabilidad Personal PWA)",
-      "Arquitectura ERP Textil: Ventas, Compras, Inventario Prenda-Color-Talla y Fabricación (NovaPrint)",
-      "Cotizador Técnico Inteligente con Reglas de Compatibilidad (DTF, Serigrafía, Sublimación, Vinilo)",
+      "Finanzas Personales & Contabilidad Patrimonial: Multi-usuario en Firebase Firestore, Plan Contable, multimoneda con BTC (8 dec.), semáforo presupuestario y 344 tests TDD (Contabilidad Personal)",
+      "Arquitectura ERP Textil en Cloud Firestore: Ventas, Compras, Inventario Prenda-Color-Talla, Plan Contable y Comprobantes MercadoPago (Ventas NovaPrint)",
+      "Cotizador Técnico Inteligente con Reglas de Compatibilidad (DTF, Serigrafía, Sublimación, Vinilo) y Escala Editable de Descuentos",
       "Cálculo y Facturación bajo Legislación Tributaria Chilena de IVA 19% (D.L. 825) y Delivery",
       "Sistemas de Tesorería, Conciliación Multicuenta y Cobranza Programada (Dojo Karate La Reina)",
       "Gestión de Pedidos, Semáforos Cronológicos de Taller y Control de Saldos (Momentos Cookie)",
@@ -570,15 +574,15 @@ const PROFILE_DATA = {
       "Infraestructura de Minería de Criptomonedas (Rigs GPU Ethereum & ASICs Bitcoin)"
     ],
     "Programación, Scripting & Servicios Cloud": [
-      "Python 3.13 (Visual Studio Code, Scripting, Automatización de Procesos)",
-      "Integración Cloud: Google Cloud Console, OAuth 2.0 & Google Drive API v3",
-      "Motores de Extracción de Datos, OCR y Procesamiento Automatizado de Documentos",
+      "Firebase: Cloud Firestore (REST v1 & SDK v11 onSnapshot), Firebase Auth, Firestore Security Rules y Firebase Hosting",
+      "Google Cloud Platform: Google Cloud Run, Google Cloud Console, OAuth 2.0 & Google Drive API v3",
+      "Python 3.13 (Visual Studio Code, Scripting, Automatización de Procesos y Motores OCR)",
       "Automatización de Tareas del Sistema con PowerShell y Bash",
-      "Bases de Datos: SQL Server, Stored Procedures y Adaptadores a Supabase (PostgreSQL)",
-      "Control de Versiones Profesional con Git y Repositorios en GitHub",
+      "Bases de Datos: Cloud Firestore (NoSQL), SQL Server y Stored Procedures",
+      "Control de Versiones Profesional con Git, GitHub y Testing Automatizado (`node --test`)",
       "JavaScript Moderno (ES6+, Manipulación Avanzada del DOM, Vanilla JS sin Bundlers)",
       "HTML5 Semántico, Accesibilidad Web (WCAG AA), CSS3 Moderno y Tailwind CSS",
-      "Arquitecturas PWA (Service Workers, Manifest, IndexedDB y Funcionamiento 100% Offline)"
+      "Arquitecturas PWA (Service Workers Network-First, Manifest, IndexedDB y Resiliencia Offline)"
     ],
     "Sistemas de Información Core & Modelado": [
       "Sistemas Administrativos de Misión Crítica (Nóminas, Facturación, Presupuestos)",
@@ -594,35 +598,47 @@ const PROFILE_DATA = {
       role: "Desarrollador de Software Independiente & Arquitectura Cloud",
       company: "Proyectos Digitales & Desarrollo Independiente",
       location: "Santiago, Chile",
-      description: "Arquitectura y desarrollo de soluciones web completas, sistemas ERP comerciales, herramientas de ciberseguridad Zero-Knowledge, PWAs de finanzas familiares, software EdTech infantil y plataformas deportivas con persistencia offline.",
+      description: "Arquitectura y desarrollo de soluciones web en producción sobre Firebase (Cloud Firestore, Auth y Hosting) y Google Cloud Run: sistemas ERP comerciales, ciberseguridad Zero-Knowledge, finanzas multi-usuario, software EdTech y plataformas deportivas.",
       highlights: [
-        "Ventas NovaPrint: Suite ERP textil completa con cotizador técnico inteligente, cálculo de IVA chileno (19%), enlace Prenda-Color-Talla y tickets térmicos de producción.",
         {
-          text: "Landing Page NovaPrint: Sitio web comercial Mobile-First para NovaPrint SpA (estampado DTF y vinilo textil) con catálogo de productos, galería Lightbox filtrable, cotizador rápido integrado a WhatsApp y panel administrativo con validación SHA-256 en GitHub Pages.",
+          text: "Ventas NovaPrint: Suite ERP textil integrada con Firebase Cloud Firestore (10 colecciones con reglas validadoras), Plan de Cuentas contable, cotizador inteligente con escala editable de descuentos, IVA chileno (19%), comprobantes MercadoPago y Service Worker v3.",
+          url: "https://andresaguiarmarmol.github.io/ventas-novaprint/",
+          urlLabel: "Ver sitio en vivo"
+        },
+        {
+          text: "Landing Page NovaPrint: Sitio web comercial Mobile-First para NovaPrint SpA sincronizado en tiempo real con Firebase Cloud Firestore (`onSnapshot`) y Firebase Auth, galería Lightbox, registro de cotizaciones en la nube, WhatsApp directo y ofuscación AST/RC4.",
           url: "https://andresaguiarmarmol.github.io/landing-page-novaprint/",
           urlLabel: "Ver sitio en vivo"
         },
         {
-          text: "Bóveda Digital: Wallet segura de documentos con Web Crypto API (cifrado simétrico AES-256-GCM y PBKDF2), arquitectura Zero-Knowledge y persistencia en IndexedDB.",
+          text: "Bóveda Digital: Wallet Zero-Knowledge con cifrado AES-256-GCM y PBKDF2 en IndexedDB, replicación bidireccional PC ↔ Celular sobre Google Cloud Run, compresión de fotos móviles, verificación OTP y tombstones anti-resurrección.",
           url: "https://andresaguiarmarmol.github.io/boveda-digital/",
           urlLabel: "Ver sitio en vivo"
         },
         {
-          text: "Contabilidad Personal: PWA de finanzas familiares con cálculo de patrimonio neto en tiempo real, presupuestos mensuales con semáforo tricolor (≤75%, >75%, >100%), metas de ahorro y sincronización en la nube.",
+          text: "Contabilidad Personal: PWA de finanzas multi-usuario sobre Firebase Cloud Firestore y Auth (aislamiento por UID), login biométrico Face ID/WebAuthn, soporte multimoneda y BTC hasta 8 decimales, sincronización LWW y 344 pruebas TDD.",
           url: "https://andresaguiarmarmol.github.io/contabilidad-personal/",
           urlLabel: "Ver sitio en vivo"
         },
-        "Aprendiendo a Leer: Web interactiva de alfabetización infantil con diccionario fonético autónomo de 27 letras, interfaz táctil ergonómica (≥44px), control de práctica sin error y racha diaria 🔥.",
-        "Curriculum Vitae & Portfolio Web: Plataforma web interactiva desarrollada con metodología SDD, 14/14 pruebas unitarias nativas, motor de búsqueda con normalización diacrítica, soporte bilingüe dual ES/EN y exportador JSON ATS.",
-        "Administración Dojo Karate La Reina: SPA de tesorería y cobranza programada (Día 3 a la 01:00 AM), conciliación multicuenta (Banco Estado, Banco Santander Fondo de Reserva), becas y arrastre de deudas.",
         {
-          text: "Halterofilia Pro: Aplicación web de gestión y monitoreo para atletas de levantamiento olímpico con cálculo dinámico de 1RM, métricas Snatch & Clean & Jerk y persistencia offline.",
-          url: "https://andresaguiarmarmol.github.io/halterofilia-app/",
+          text: "Curriculum Vitae & Portfolio Web: Plataforma web interactiva desplegada en Firebase Hosting con datos en Cloud Firestore (`/cv_profile/main`), navegación exclusiva por pestañas, metodología SDD, 29 pruebas unitarias nativas, búsqueda diacrítica y soporte bilingüe ES/EN.",
+          url: "https://cv-web-andres-aguiar.web.app/",
+          urlLabel: "Ver en Firebase"
+        },
+        {
+          text: "Halterofilia Pro Cloud: Aplicación V3.26.10 desplegada en Firebase Hosting (`halterofilia-pro-cloud.web.app`) con cálculo simétrico óptimo de discos KG/LBS, gestor de Boxes, PRs en 11 disciplinas, safe-area móvil, ofuscación AST/RC4 y licenciamiento SHA-256.",
+          url: "https://halterofilia-pro-cloud.web.app/",
+          urlLabel: "Ver en Firebase"
+        },
+        "Aprendiendo a Leer: Web interactiva de alfabetización infantil con diccionario fonético autónomo de 27 letras, interfaz táctil ergonómica (≥44px), control de práctica sin error y racha diaria 🔥.",
+        "Administración Dojo Karate La Reina: SPA de tesorería y cobranza programada (Día 3 a la 01:00 AM), conciliación multicuenta (Banco Estado, Banco Santander Fondo de Reserva), becas y arrastre de deudas.",
+        "Gimnasio Pro: Plataforma de fuerza y biomecánica con 12 movimientos canónicos, cálculo de tonelaje, conversión KG/LBS y licenciamiento offline mediante firma SHA-256 sobre hardware.",
+        {
+          text: "Momentos Cookie: PWA offline de control de pedidos para taller de repostería con semáforo de producción en 4 niveles de prioridad, control de abonos/saldos y mensajería WhatsApp.",
+          url: "https://andresaguiarmarmol.github.io/momentos-cookie/",
           urlLabel: "Ver sitio en vivo"
         },
-        "Gimnasio Pro: Plataforma de fuerza y biomecánica con 12 movimientos canónicos, cálculo de tonelaje, conversión KG/LBS y licenciamiento offline mediante firma SHA-256 sobre hardware.",
-        "Momentos Cookie: PWA offline de control de pedidos para taller de repostería con semáforo de producción en 4 niveles de prioridad y mensajería WhatsApp.",
-        "Integración Cloud & APIs: Configuración en Google Cloud Console, flujos OAuth 2.0, consumo de Google Drive API v3 y pipelines en Python para extracción y OCR de documentos."
+        "Integración Cloud & APIs: Configuración en Google Cloud Console, Firebase CLI, flujos OAuth 2.0, consumo de Google Drive API v3 y pipelines en Python para extracción y OCR de documentos."
       ]
     },
     {

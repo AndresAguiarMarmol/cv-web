@@ -42,7 +42,7 @@
       // Hero & Perfil
       hero_status: 'Disponible para Jefatura de Soporte, Gerencia TI & Consultoría',
       hero_headline: 'Más de 40 años optimizando recursos de TI, liderando soporte corporativo y desarrollando software empresarial.',
-      hero_summary: 'Licenciado en Informática (UCLA, 1° de su Promoción) con más de 40 años de trayectoria: 13 años liderando la División de Soporte Técnico en CVG ALCASA, 10 años en dirección de operaciones de TI comercial y desarrollo contemporáneo de software empresarial y web (Ventas NovaPrint ERP, Bóveda Digital, Contabilidad Personal PWA, Aprendiendo a Leer, CV Web SDD, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie, SAINT ERP en Python/SQL y Cloud APIs).',
+      hero_summary: 'Licenciado en Informática (UCLA, 1° de su Promoción) con más de 40 años de trayectoria: 13 años liderando la División de Soporte Técnico en CVG ALCASA, 10 años en dirección de operaciones de TI comercial y desarrollo actual sobre Firebase (Cloud Firestore, Auth y Hosting) y Google Cloud Run (Ventas NovaPrint ERP, Landing Page NovaPrint, Bóveda Digital, Contabilidad Personal PWA, Halterofilia Pro Cloud, CV Web SDD, Aprendiendo a Leer, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie y SAINT ERP en Python/SQL).',
       cta_projects: 'Ver Casos de Éxito',
       cta_whatsapp: 'WhatsApp Directo',
       cta_copy_email: 'Copiar Correo',
@@ -205,7 +205,7 @@
       // Hero & Profile
       hero_status: 'Available for Support Mgmt, IT Direction & Consulting',
       hero_headline: 'Over 40 years optimizing IT resources, leading enterprise support, and developing business software.',
-      hero_summary: 'Computer Science graduate (UCLA, 1st in Class) with over 40 years of track record: 13 years leading the Technical Support Division at CVG ALCASA, 10 years in commercial IT operations, and contemporary business software development (NovaPrint ERP, Bóveda Digital, Personal Accounting PWA, Learning to Read, CV Web SDD, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie, SAINT ERP in Python/SQL, and Cloud APIs).',
+      hero_summary: 'Computer Science graduate (UCLA, 1st in Class) with over 40 years of track record: 13 years leading the Technical Support Division at CVG ALCASA, 10 years in commercial IT operations, and contemporary software development on Firebase (Cloud Firestore, Auth & Hosting) and Google Cloud Run (NovaPrint ERP, NovaPrint Landing Page, Bóveda Digital, Personal Accounting PWA, Halterofilia Pro Cloud, CV Web SDD, Learning to Read, Gimnasio Pro, Dojo Karate La Reina, Momentos Cookie, and SAINT ERP in Python/SQL).',
       cta_projects: 'View Case Studies',
       cta_whatsapp: 'Direct WhatsApp',
       cta_copy_email: 'Copy Email',

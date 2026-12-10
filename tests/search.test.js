@@ -163,21 +163,23 @@ test('filtrarExperiencia: soporta logros estructurados con URL preservando intac
   assert.match(res[0].highlights[1].text, /Landing Page <mark class="search-highlight">NovaPrint<\/mark>/);
 });
 
-test('filtrarExperiencia: preserva intactas las URLs de Bóveda Digital, Contabilidad Personal y Halterofilia Pro', () => {
+test('filtrarExperiencia: preserva intactas las URLs de Bóveda Digital, Contabilidad Personal, Halterofilia Pro Cloud y CV Web', () => {
   const urls = {
     boveda: 'https://andresaguiarmarmol.github.io/boveda-digital/',
     contabilidad: 'https://andresaguiarmarmol.github.io/contabilidad-personal/',
-    halterofilia: 'https://andresaguiarmarmol.github.io/halterofilia-app/'
+    halterofilia: 'https://halterofilia-pro-cloud.web.app/',
+    cvWeb: 'https://cv-web-andres-aguiar.web.app/'
   };
   const experiences = [
     {
       company: 'Proyectos Digitales',
       role: 'Desarrollador de Software Independiente & Arquitectura Cloud',
-      description: 'Desarrollo independiente',
+      description: 'Desarrollo independiente sobre Firebase',
       highlights: [
         { text: 'Bóveda Digital: Wallet segura con AES-256-GCM.', url: urls.boveda, urlLabel: 'Ver sitio en vivo' },
-        { text: 'Contabilidad Personal: PWA de finanzas familiares.', url: urls.contabilidad, urlLabel: 'Ver sitio en vivo' },
-        { text: 'Halterofilia Pro: Monitoreo para atletas olímpicos.', url: urls.halterofilia, urlLabel: 'Ver sitio en vivo' }
+        { text: 'Contabilidad Personal: PWA multi-usuario con Firebase Firestore.', url: urls.contabilidad, urlLabel: 'Ver sitio en vivo' },
+        { text: 'Halterofilia Pro Cloud: Aplicación desplegada en Firebase Hosting.', url: urls.halterofilia, urlLabel: 'Ver en Firebase' },
+        { text: 'Curriculum Vitae & Portfolio Web: Desplegado en Firebase Hosting y Firestore.', url: urls.cvWeb, urlLabel: 'Ver en Firebase' }
       ]
     }
   ];
@@ -193,6 +195,11 @@ test('filtrarExperiencia: preserva intactas las URLs de Bóveda Digital, Contabi
   const rHalt = filtrarExperiencia(experiences, 'halterofilia');
   assert.equal(rHalt[0].highlights[2].url, urls.halterofilia);
   assert.match(rHalt[0].highlights[2].text, /<mark class="search-highlight">Halterofilia<\/mark>/);
+
+  const rFirebase = filtrarExperiencia(experiences, 'firebase');
+  assert.equal(rFirebase[0].highlights[2].url, urls.halterofilia);
+  assert.equal(rFirebase[0].highlights[3].url, urls.cvWeb);
+  assert.match(rFirebase[0].highlights[3].text, /<mark class="search-highlight">Firebase<\/mark>/);
 });
 
 test('calcularTotalCoincidencias: suma exactamente habilidades, proyectos y experiencias', () => {
